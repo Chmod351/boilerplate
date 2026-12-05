@@ -245,6 +245,7 @@ export default defineConfig([
     files: ["apps/frontend/**/*.{ts,tsx}"],
     settings: { react: { version: "19.2" } },
     rules: {
+      "@next/next/no-html-link-for-pages": "off",
       "react/jsx-no-useless-fragment": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
