@@ -22,7 +22,7 @@ void describe("repository ESLint policy", () => {
       'import { repository } from "../../infra/db/repositories/user-repository";',
       { filePath: "apps/api/domain/users/service.ts" },
     );
-    void repository;
+    assert.ok(repository);
 
     assert.ok(
       result?.messages.some(
@@ -38,7 +38,7 @@ void describe("repository ESLint policy", () => {
       'import { routes } from "../../http/router";',
       { filePath: "apps/api/test/integration/health.test.ts" },
     );
-    void routes;
+    assert.ok(routes);
 
     assert.equal(result?.errorCount, 0);
   });
