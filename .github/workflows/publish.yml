@@ -30,5 +30,7 @@ jobs:
         run: bun run build
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
+      - name: Smoke test built API
+        run: bun scripts/smoke-api.mjs
       - name: Run shared quality checks
         run: bun run quality:checks
