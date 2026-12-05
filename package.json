@@ -1,7 +1,10 @@
 {
   "name": "boilerplate",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "prepare": "husky",
     "build": "bun run --filter @boilerplate/api build && bun run --filter @boilerplate/frontend build",
@@ -10,7 +13,8 @@
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
     "test": "bun test",
-    "verify": "bun run build && bun run format:check && bun run lint && bun run typecheck && bun run test"
+    "verify": "bun run build && bun run quality:checks",
+    "quality:checks": "bun run format:check && bun run lint && bun run typecheck && bun run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
