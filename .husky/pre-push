@@ -1,2 +1,2 @@
-npm run validate-skills
-npm run lint
+bun run lint
+bun run typecheck
