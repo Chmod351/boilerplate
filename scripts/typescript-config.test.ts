@@ -16,12 +16,12 @@ const requiredOptions = [
   "verbatimModuleSyntax",
 ] as const;
 
-describe("TypeScript compiler policy", () => {
+void describe("TypeScript compiler policy", () => {
   for (const configPath of [
     "apps/api/tsconfig.json",
     "apps/frontend/tsconfig.json",
   ]) {
-    test(configPath + " preserves strict compiler options", () => {
+    void test(configPath + " preserves strict compiler options", () => {
       const config = readConfigFile(configPath, (path) => sys.readFile(path));
       assert.equal(config.error, undefined);
 
