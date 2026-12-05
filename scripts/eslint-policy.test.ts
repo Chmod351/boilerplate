@@ -86,9 +86,9 @@ function Example() {
   void test("rejects frontend features importing App Router pages", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      `import Page from "./page";
+      `import Page from "../../app/page";
 export { Page };`,
-      { filePath: "apps/frontend/src/app/layout.tsx" },
+      { filePath: "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx" },
     );
 
     assert.ok(
