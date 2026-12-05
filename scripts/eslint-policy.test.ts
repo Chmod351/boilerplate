@@ -84,7 +84,6 @@ function Example() {
     );
   });
 
-
   void test("rejects synchronous state updates inside useEffect", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
