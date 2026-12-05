@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
 import nextVitals from "eslint-config-next/core-web-vitals";
+import reactHooks from "eslint-plugin-react-hooks";
 import boundaries from "eslint-plugin-boundaries";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
@@ -228,6 +229,16 @@ export default defineConfig([
           message: "Use an explicit scheduler abstraction only where needed.",
         },
       ],
+    },
+  },
+  {
+    ...reactHooks.configs.flat["recommended-latest"],
+    files: ["apps/frontend/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      ...reactHooks.configs.flat["recommended-latest"].rules,
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+      "react-hooks/set-state-in-effect": "error",
     },
   },
   {
