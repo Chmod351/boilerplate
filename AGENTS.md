@@ -8,6 +8,18 @@
    references required by the task.
 4. Inspect existing implementation and tests before proposing abstractions.
 
+## Version-Matched Framework Documentation
+
+- Before changing frontend framework code, read the installed versions from
+  `apps/frontend/package.json`; do not assume APIs from a newer release.
+- For Next.js, consult the documentation bundled with the installed package at
+  `apps/frontend/node_modules/next/dist/docs/` before relying on remembered
+  APIs or examples from another version.
+- Next.js 16.5+ may manage framework-specific agent instructions in this file.
+  Preserve repository instructions and review any generated changes rather than
+  blindly accepting them.
+- Verify framework behavior with the installed version's build, lint, and tests.
+
 ## Stack & Commands
 
 - Runtime and package manager: Bun; exact version is in `.bun-version`.
