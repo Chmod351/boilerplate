@@ -1,24 +1,50 @@
-# AGENTS.md
+# Repository Agent Instructions
+
+## Entry Point
+
+1. Read this file and `README.md`.
+2. Read `docs/architecture.md` before changing boundaries or cross-layer behavior.
+3. Find the relevant skill in `skills/README.md` and read its `SKILL.md` plus
+   references required by the task.
+4. Inspect existing implementation and tests before proposing abstractions.
 
 ## Stack & Commands
 
-- Runtime/package manager: Bun (`bun.lock`).
-- Always run checks before finishing a task:
-  - `bun run typecheck`
-  - `bun run lint`
-  - `bun run test`
+- Runtime and package manager: Bun; exact version is in `.bun-version`.
+- Install with `bun install --frozen-lockfile` in CI.
+- Run `bun run verify` before handing off a change.
+- Never claim a command passed unless it was actually executed; report commands and
+  results, including checks not run.
 
-## Skills (Read Before Editing)
+## Architecture
 
-Consult the relevant skill in `skills/` before implementing changes:
+- Keep frontend, API, and shared package boundaries enforced by ESLint.
+- Follow dependency direction documented in `docs/architecture.md`.
+- Validate external input at boundaries; do not read process environment outside the
+  validated environment module.
+- Keep changes scoped. Avoid speculative abstractions and unrelated refactors.
 
-- TypeScript design, types, and errors: `skills/typescript-best-practices/SKILL.md`
-- Tests and test quality: `skills/testing-best-practices/SKILL.md`
-- Module structure and scope boundaries: `skills/code-structure/SKILL.md`
-- Root-cause debugging: `skills/debugging/SKILL.md`
+## Change Discipline
 
-## Rules
+- State acceptance criteria before implementation for non-trivial tasks.
+- Prefer a regression test for every fixed defect.
+- For mechanically detectable constraints, add a deterministic rule and a negative
+  fixture proving it rejects the violation.
+- Do not bypass lint, type checks, tests, hooks, or CI to make a change pass.
+- Stop and ask before broad changes that exceed the requested scope.
 
-- Keep changes strictly scoped to the requested task; do not refactor unrelated code.
-- Do not add speculative abstractions or unrequested dependencies.
-- Report exact commands run and their results when finishing.
+## AI Error Prevention
+
+When an agent makes a significant, repeatable mistake, document it in
+`docs/ai/ERRORS.md`: observed failure, root cause, correction, and prevention.
+Promote the lesson to a regression test or deterministic rule whenever possible;
+use a skill for contextual procedures and update this file only for durable
+repository-wide instructions. Do not record trivial typos.
+
+## Definition of Done
+
+- Behavior and acceptance criteria are covered by tests.
+- Formatting, lint, typecheck, and tests pass.
+- The diff contains only intended changes.
+- Documentation and error-prevention rules are updated when the change requires them.
+- Final report states exact verification results and remaining limitations.
