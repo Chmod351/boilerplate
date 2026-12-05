@@ -201,7 +201,8 @@ export default defineConfig([
                 "../../../infra/**",
                 "../../../../infra/**",
               ],
-              message: "API domain code must depend on abstractions, not infrastructure.",
+              message:
+                "API domain code must depend on abstractions, not infrastructure.",
             },
           ],
         },
