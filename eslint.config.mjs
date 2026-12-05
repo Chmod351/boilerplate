@@ -14,7 +14,10 @@ const strictRules = Object.assign(
 
 export default defineConfig([
   js.configs.recommended,
-  ...nextVitals,
+  ...nextVitals.map((config) => ({
+    ...config,
+    files: ["apps/frontend/**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+  })),
   {
     files: ["**/*.{ts,tsx,mts}"],
     languageOptions: {
