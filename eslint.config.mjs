@@ -21,9 +21,7 @@ export default defineConfig([
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
-        projectService: {
-          allowDefaultProject: ["scripts/*.test.ts"],
-        },
+        projectService: {},
         tsconfigRootDir: import.meta.dirname,
       },
     },
