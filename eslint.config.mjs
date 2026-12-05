@@ -234,9 +234,16 @@ export default defineConfig([
   {
     files: ["apps/frontend/**/*.{ts,tsx}"],
     rules: {
+      ...react.configs.flat.recommended.rules,
+      ...reactHooks.configs.flat.recommended.rules,
+      ...jsxA11y.configs.flat.recommended.rules,
       "react/jsx-no-useless-fragment": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
+      "react-hooks/purity": "error",
+      "react-hooks/immutability": "error",
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/use-memo": "error",
       "react/no-array-index-key": "error",
       "react/no-danger": "error",
       "react/prop-types": "off",
