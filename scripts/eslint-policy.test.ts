@@ -40,4 +40,49 @@ void describe("repository ESLint policy", () => {
 
     assert.equal(result?.errorCount, 0);
   });
+  void test("requires complete useEffect dependency arrays", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      'import { useEffect } from "react";\nfunction Example({ value }: { value: string }) { useEffect(() => { document.title = value; }, []); return null; }',
+      { filePath: "apps/frontend/src/features/example/example.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/exhaustive-deps",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
+  void test("rejects impure calculations inside useMemo", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      'import { useMemo } from "react";\nfunction Example() { const value = useMemo(() => Date.now(), []); return <span>{value}</span>; }',
+      { filePath: "apps/frontend/src/features/example/example.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/purity",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
+  void test("rejects frontend features importing App Router pages", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      'import Page from "../../app/page";\nexport { Page };',
+      { filePath: "apps/frontend/src/features/example/example.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "boundaries/dependencies",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
 });
