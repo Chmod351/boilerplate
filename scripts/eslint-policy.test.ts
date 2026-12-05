@@ -19,10 +19,9 @@ void describe("repository ESLint policy", () => {
   void test("rejects dependencies that violate API layer boundaries", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { repository } from "../../infra/db/repositories/user-repository";',
+      'import { repository } from "../../infra/db/repositories/user-repository";\nexport { repository };',
       { filePath: "apps/api/domain/users/service.ts" },
     );
-    assert.ok(repository);
 
     assert.ok(
       result?.messages.some(
@@ -35,10 +34,9 @@ void describe("repository ESLint policy", () => {
   void test("allows the health integration test to import its router", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { routes } from "../../http/router";',
+      'import { routes } from "../../http/router";\nexport { routes };',
       { filePath: "apps/api/test/integration/health.test.ts" },
     );
-    assert.ok(routes);
 
     assert.equal(result?.errorCount, 0);
   });
