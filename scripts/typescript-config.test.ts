@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
 import { readConfigFile, parseJsonConfigFileContent, sys } from "typescript";
 
 const requiredOptions = [
@@ -21,8 +22,8 @@ describe("TypeScript compiler policy", () => {
     "apps/frontend/tsconfig.json",
   ]) {
     test(configPath + " preserves strict compiler options", () => {
-      const config = readConfigFile(configPath, sys.readFile);
-      expect(config.error).toBeUndefined();
+      const config = readConfigFile(configPath, (path) => sys.readFile(path));
+      assert.equal(config.error, undefined);
 
       const parsed = parseJsonConfigFileContent(
         config.config,
@@ -31,7 +32,7 @@ describe("TypeScript compiler policy", () => {
       );
 
       for (const option of requiredOptions) {
-        expect(parsed.options[option]).toBe(true);
+        assert.equal(parsed.options[option], true, `${configPath}: ${option}`);
       }
     });
   }
