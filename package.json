@@ -1,11 +1,9 @@
 {
   "name": "boilerplate",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
+    "prepare": "husky",
     "build": "bun run --filter @boilerplate/api build && bun run --filter @boilerplate/frontend build",
     "typecheck": "bun run --filter @boilerplate/api typecheck && bun run --filter @boilerplate/frontend typecheck",
     "format": "prettier --write .",
