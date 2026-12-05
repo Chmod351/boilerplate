@@ -1,6 +1,9 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
 import boundaries from "eslint-plugin-boundaries";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -22,7 +25,7 @@ export default defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { "@typescript-eslint": tseslint.plugin, boundaries },
+    plugins: { "@typescript-eslint": tseslint.plugin, boundaries, react, "react-hooks": reactHooks, "jsx-a11y": jsxA11y },
     settings: {
       "boundaries/elements": [
         { type: "frontend-route", pattern: "apps/frontend/src/app/**/*" },
@@ -61,19 +64,19 @@ export default defineConfig([
       complexity: ["error", 8],
       "max-depth": ["error", 3],
       "no-console": ["error", { allow: ["warn", "error"] }],
-      "boundaries/element-types": ["error", {
+      "boundaries/dependencies": ["error", {
         default: "disallow",
-        rules: [
-          { from: ["frontend-route"], allow: ["frontend-feature", "frontend-entity", "frontend-shared"] },
-          { from: ["frontend-feature"], allow: ["frontend-feature", "frontend-entity", "frontend-shared"] },
-          { from: ["frontend-entity"], allow: ["frontend-entity", "frontend-shared"] },
-          { from: ["frontend-shared"], allow: ["frontend-shared"] },
-          { from: ["api-entry"], allow: ["api-http", "api-config"] },
-          { from: ["api-http"], allow: ["api-domain", "api-shared"] },
-          { from: ["api-domain"], allow: ["api-domain", "api-shared"] },
-          { from: ["api-infra"], allow: ["api-domain", "api-shared", "api-infra"] },
-          { from: ["api-shared"], allow: ["api-shared"] },
-          { from: ["shared-package"], allow: ["shared-package"] }
+        policies: [
+          { from: { element: { type: "frontend-route" } }, allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
+          { from: { element: { type: "frontend-feature" } }, allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
+          { from: { element: { type: "frontend-entity" } }, allow: { to: { element: { types: ["frontend-entity", "frontend-shared"] } } },
+          { from: { element: { type: "frontend-shared" } }, allow: { to: { element: { type: "frontend-shared" } } },
+          { from: { element: { type: "api-entry" } }, allow: { to: { element: { types: ["api-http", "api-config"] } } },
+          { from: { element: { type: "api-http" } }, allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
+          { from: { element: { type: "api-domain" } }, allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
+          { from: { element: { type: "api-infra" } }, allow: { to: { element: { types: ["api-domain", "api-shared", "api-infra"] } } },
+          { from: { element: { type: "api-shared" } }, allow: { to: { element: { type: "api-shared" } } },
+          { from: { element: { type: "shared-package" } }, allow: { to: { element: { type: "shared-package" } } }
         ]
       }]
     }
@@ -98,7 +101,16 @@ export default defineConfig([
       "react-hooks/exhaustive-deps": "error",
       "react/no-array-index-key": "error",
       "react/no-danger": "error",
-      "react/prop-types": "off"
+      "react/prop-types": "off",
+      "jsx-a11y/alt-text": "error",
+      "jsx-a11y/anchor-has-content": "error",
+      "jsx-a11y/aria-props": "error",
+      "jsx-a11y/aria-proptypes": "error",
+      "jsx-a11y/aria-unsupported-elements": "error",
+      "jsx-a11y/click-events-have-key-events": "error",
+      "jsx-a11y/interactive-supports-focus": "error",
+      "jsx-a11y/no-autofocus": "error",
+      "jsx-a11y/no-static-element-interactions": "error"
     }
   },
   { files: ["**/env.ts"], rules: { "no-restricted-properties": "off" } },
