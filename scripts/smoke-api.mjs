@@ -12,7 +12,7 @@ const server = spawn("bun", ["apps/api/dist/index.js"], {
 });
 
 try {
-  let response: Response | undefined;
+  let response;
 
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
