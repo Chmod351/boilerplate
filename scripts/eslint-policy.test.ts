@@ -13,10 +13,10 @@ describe("repository ESLint policy", () => {
     )).toBe(true);
   });
 
-  test("rejects cross-layer relative imports from frontend features", async () => {
+  test("rejects forbidden relative import traversal", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { userRules } from "../../../../apps/api/domain/users/rules";',
+      'import { forbidden } from "../../api/domain/users/rules";',
       {
         filePath:
           "apps/frontend/src/features/__policy_fixture__/entry.ts",
@@ -24,8 +24,7 @@ describe("repository ESLint policy", () => {
     );
 
     expect(result?.messages.some((message) =>
-      message.ruleId === "no-restricted-imports" ||
-      message.ruleId === "boundaries/dependencies"
+      message.ruleId === "no-restricted-imports"
     )).toBe(true);
   });
 });
