@@ -1,5 +1,6 @@
 import { ESLint } from "eslint";
-import { describe, expect, test } from "bun:test";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 
 describe("repository ESLint policy", () => {
   test("rejects throw literals in API code", async () => {
@@ -8,8 +9,10 @@ describe("repository ESLint policy", () => {
       filePath: "apps/api/domain/users/service.ts",
     });
 
-    expect(result?.messages.map((message) => message.ruleId)).toContain(
-      "@typescript-eslint/only-throw-error",
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "@typescript-eslint/only-throw-error",
+      ),
     );
   });
 
@@ -20,8 +23,10 @@ describe("repository ESLint policy", () => {
       { filePath: "apps/api/domain/users/service.ts" },
     );
 
-    expect(result?.messages.map((message) => message.ruleId)).toContain(
-      "boundaries/dependencies",
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "boundaries/dependencies",
+      ),
     );
   });
 
@@ -32,6 +37,6 @@ describe("repository ESLint policy", () => {
       { filePath: "apps/api/test/integration/health.test.ts" },
     );
 
-    expect(result?.errorCount).toBe(0);
+    assert.equal(result?.errorCount, 0);
   });
 });
