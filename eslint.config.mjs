@@ -260,7 +260,6 @@ export default defineConfig([
       "jsx-a11y/no-static-element-interactions": "error",
     },
   },
-
   {
     files: [
       "apps/frontend/src/features/**/*.tsx",
@@ -286,7 +285,6 @@ export default defineConfig([
       ],
     },
   },
-
   {
     files: ["apps/frontend/src/shared/**/*.{ts,tsx}"],
     rules: {
