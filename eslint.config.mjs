@@ -286,6 +286,65 @@ export default defineConfig([
       ],
     },
   },
+
+  {
+    files: ["apps/frontend/src/shared/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../features/**",
+                "../../features/**",
+                "../../../features/**",
+                "../entities/**",
+                "../../entities/**",
+                "../../../entities/**",
+                "@/features/**",
+                "@/entities/**",
+              ],
+              message:
+                "Frontend shared modules cannot depend on features or entities.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../../apps/**", "../../../apps/**", "@/apps/**"],
+              message: "Shared packages must not import application code.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["apps/api/http/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../infra/**", "../../infra/**", "../../../infra/**"],
+              message: "API HTTP modules must depend on domain abstractions, not infrastructure.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     files: ["apps/api/env.ts"],
     rules: { "no-restricted-properties": "off" },
