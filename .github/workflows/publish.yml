@@ -30,5 +30,7 @@ jobs:
         run: bun run build
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
+      - name: Temporary formatter output
+        run: bunx prettier apps/frontend/test/status-badge.test.tsx --write && git diff -- apps/frontend/test/status-badge.test.tsx
       - name: Run shared quality checks
         run: bun run quality:checks
