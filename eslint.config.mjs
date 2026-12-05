@@ -233,10 +233,19 @@ export default defineConfig([
   },
   {
     files: ["apps/frontend/**/*.{ts,tsx}"],
+    settings: { react: { version: "19.2" } },
     rules: {
+      ...react.configs.flat.recommended.rules,
+      ...react.configs.flat["jsx-runtime"].rules,
+      ...reactHooks.configs.flat.recommended.rules,
+      ...jsxA11y.flatConfigs.recommended.rules,
       "react/jsx-no-useless-fragment": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
+      "react-hooks/purity": "error",
+      "react-hooks/immutability": "error",
+      "react-hooks/set-state-in-effect": "error",
+      "react-hooks/use-memo": "error",
       "react/no-array-index-key": "error",
       "react/no-danger": "error",
       "react/prop-types": "off",
@@ -249,6 +258,32 @@ export default defineConfig([
       "jsx-a11y/interactive-supports-focus": "error",
       "jsx-a11y/no-autofocus": "error",
       "jsx-a11y/no-static-element-interactions": "error",
+    },
+  },
+
+  {
+    files: [
+      "apps/frontend/src/features/**/*.tsx",
+      "apps/frontend/src/features/**/*.ts",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../../app/**",
+                "../../../app/**",
+                "../../../../app/**",
+                "@/app/**",
+              ],
+              message:
+                "Frontend features must not depend on App Router page or layout modules.",
+            },
+          ],
+        },
+      ],
     },
   },
   {

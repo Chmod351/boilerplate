@@ -16,10 +16,11 @@ void describe("repository ESLint policy", () => {
     );
   });
 
-  void test("rejects dependencies that violate API layer boundaries", async () => {
+  void test("rejects domain imports of infrastructure", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { repository } from "../../infra/db/repositories/user-repository";\nexport { repository };',
+      `import { repository } from "../../infra/user-repository";
+export { repository };`,
       { filePath: "apps/api/domain/users/service.ts" },
     );
 
@@ -31,7 +32,7 @@ void describe("repository ESLint policy", () => {
     );
   });
 
-  void test("allows the health integration test to import its router", async () => {
+  void test("allows health tests to import the router", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
       'import { routes } from "../../http/router";\nexport { routes };',
@@ -39,5 +40,66 @@ void describe("repository ESLint policy", () => {
     );
 
     assert.equal(result?.errorCount, 0);
+  });
+});
+
+void describe("frontend ESLint policies", () => {
+  void test("requires complete useEffect dependency arrays", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      `import { useEffect } from "react";
+function Example({ value }: { value: string }) {
+  useEffect(() => {
+    document.title = value;
+  }, []);
+  return null;
+}`,
+      { filePath: "apps/frontend/src/app/page.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/exhaustive-deps",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
+  void test("rejects impure calculations inside useMemo", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      `import { useMemo } from "react";
+function Example() {
+  const value = useMemo(() => Date.now(), []);
+  return <span>{value}</span>;
+}`,
+      { filePath: "apps/frontend/src/app/page.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/purity",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
+  void test("rejects features importing App Router pages", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      `import Page from "../../app/page";
+export { Page };`,
+      {
+        filePath:
+          "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx",
+      },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "no-restricted-imports",
+      ),
+      JSON.stringify(result?.messages),
+    );
   });
 });
