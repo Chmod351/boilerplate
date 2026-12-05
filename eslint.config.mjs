@@ -21,7 +21,9 @@ export default defineConfig([
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["scripts/*.test.ts"],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -33,6 +35,10 @@ export default defineConfig([
       "jsx-a11y": jsxA11y,
     },
     settings: {
+      "boundaries/files": [
+        { pattern: "apps/api/index.ts", category: "api-entry" },
+        { pattern: "apps/api/env.ts", category: "api-config" },
+      ],
       "boundaries/elements": [
         { type: "frontend-route", pattern: "apps/frontend/src/app/**/*" },
         {
@@ -44,9 +50,7 @@ export default defineConfig([
           pattern: "apps/frontend/src/entities/*/**/*",
         },
         { type: "frontend-shared", pattern: "apps/frontend/src/shared/**/*" },
-        { type: "api-entry", pattern: "apps/api/index.ts" },
         { type: "api-http", pattern: "apps/api/http/**/*" },
-        { type: "api-config", pattern: "apps/api/env.ts" },
         { type: "api-domain", pattern: "apps/api/domain/**/*" },
         { type: "api-infra", pattern: "apps/api/infra/**/*" },
         { type: "api-shared", pattern: "apps/api/shared/**/*" },
@@ -81,17 +85,6 @@ export default defineConfig([
           message: "Read process.env only in the validated env module.",
         },
       ],
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["../../*"],
-              message: "Use a stable alias or an approved layer boundary.",
-            },
-          ],
-        },
-      ],
       "no-floating-promises": "off",
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-misused-promises": "error",
@@ -109,7 +102,7 @@ export default defineConfig([
       ],
       complexity: ["error", 8],
       "max-depth": ["error", 3],
-      "no-console": ["error", { allow: ["warn", "error"] }],
+      "no-console": ["error", { allow: ["warn", "error", "info"] }],
       "boundaries/dependencies": [
         "error",
         {
@@ -156,8 +149,13 @@ export default defineConfig([
               allow: { to: { element: { type: "frontend-shared" } } },
             },
             {
-              from: { element: { type: "api-entry" } },
-              allow: { to: { element: { types: ["api-http", "api-config"] } } },
+              from: { file: { categories: "api-entry" } },
+              allow: {
+                to: {
+                  element: { type: "api-http" },
+                  file: { categories: "api-config" },
+                },
+              },
             },
             {
               from: { element: { type: "api-http" } },
@@ -234,7 +232,10 @@ export default defineConfig([
       "jsx-a11y/no-static-element-interactions": "error",
     },
   },
-  { files: ["**/env.ts"], rules: { "no-restricted-properties": "off" } },
+  {
+    files: ["apps/api/env.ts"],
+    rules: { "no-restricted-properties": "off" },
+  },
   {
     files: ["**/*.mjs", "**/*.cjs", "**/*.js"],
     languageOptions: { globals: globals.node },

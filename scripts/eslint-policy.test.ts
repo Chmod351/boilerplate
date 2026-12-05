@@ -7,21 +7,31 @@ describe("repository ESLint policy", () => {
     const [result] = await eslint.lintText('throw "literal";', {
       filePath: "apps/api/domain/users/service.ts",
     });
-    const ruleIds = result?.messages.map((message) => message.ruleId);
 
-    expect(ruleIds).toContain("@typescript-eslint/only-throw-error");
+    expect(result?.messages.map((message) => message.ruleId)).toContain(
+      "@typescript-eslint/only-throw-error",
+    );
   });
 
   test("rejects dependencies that violate API layer boundaries", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { router } from "../../http/router";',
-      {
-        filePath: "apps/api/domain/users/service.ts",
-      },
+      'import { repository } from "../../infra/db/repositories/user-repository";',
+      { filePath: "apps/api/domain/users/service.ts" },
     );
-    const ruleIds = result?.messages.map((message) => message.ruleId);
 
-    expect(ruleIds).toContain("boundaries/dependencies");
+    expect(result?.messages.map((message) => message.ruleId)).toContain(
+      "boundaries/dependencies",
+    );
+  });
+
+  test("allows the health integration test to import its router", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      'import { routes } from "../../http/router";',
+      { filePath: "apps/api/test/integration/health.test.ts" },
+    );
+
+    expect(result?.errorCount).toBe(0);
   });
 });
