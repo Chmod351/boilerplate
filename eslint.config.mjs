@@ -260,6 +260,29 @@ export default defineConfig([
       "jsx-a11y/no-static-element-interactions": "error",
     },
   },
+
+  {
+    files: ["apps/frontend/src/features/**/*.tsx", "apps/frontend/src/features/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../../app/**",
+                "../../../app/**",
+                "../../../../app/**",
+                "@/app/**",
+              ],
+              message:
+                "Frontend features must not depend on App Router page or layout modules.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     files: ["apps/api/env.ts"],
     rules: { "no-restricted-properties": "off" },
