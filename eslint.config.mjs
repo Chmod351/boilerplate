@@ -97,13 +97,13 @@ export default defineConfig([
       "@typescript-eslint/no-misused-promises": "error",
       "@typescript-eslint/require-await": "error",
       "@typescript-eslint/return-await": ["error", "always"],
-      "max-params": ["error", 4],
-      "max-statements": ["error", 18],
-      "max-lines": [
+      max-params: ["error", 4],
+      max-statements: ["error", 18],
+      max-lines: [
         "error",
         { max: 300, skipBlankLines: true, skipComments: true },
       ],
-      "max-lines-per-function": [
+      max-lines-per-function: [
         "error",
         { max: 60, skipBlankLines: true, skipComments: true },
       ],
@@ -200,7 +200,7 @@ export default defineConfig([
         { allowExpressions: true, allowTypedFunctionExpressions: true },
       ],
       "@typescript-eslint/explicit-module-boundary-types": "error",
-      "@typescript-eslint/no-throw-literal": "error",
+      "@typescript-eslint/only-throw-error": "error",
       "no-restricted-syntax": [
         "error",
         {
