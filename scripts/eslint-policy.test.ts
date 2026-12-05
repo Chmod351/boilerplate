@@ -19,7 +19,8 @@ void describe("repository ESLint policy", () => {
   void test("rejects domain imports of infrastructure", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { repository } from "../../infra/user-repository";\nexport { repository };',
+      `import { repository } from "../../infra/user-repository";
+export { repository };`,
       { filePath: "apps/api/domain/users/service.ts" },
     );
 
