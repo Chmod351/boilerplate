@@ -236,7 +236,7 @@ export default defineConfig([
     rules: {
       ...react.configs.flat.recommended.rules,
       ...reactHooks.configs.flat.recommended.rules,
-      ...jsxA11y.configs.flat.recommended.rules,
+      ...jsxA11y.flatConfigs.recommended.rules,
       "react/jsx-no-useless-fragment": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
