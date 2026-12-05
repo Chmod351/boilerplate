@@ -260,7 +260,6 @@ export default defineConfig([
       "jsx-a11y/no-static-element-interactions": "error",
     },
   },
-
   {
     files: [
       "apps/frontend/src/features/**/*.tsx",
@@ -278,8 +277,64 @@ export default defineConfig([
                 "../../../../app/**",
                 "@/app/**",
               ],
-              message:
-                "Frontend features must not depend on App Router page or layout modules.",
+              message: "Frontend features cannot import route modules.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["apps/frontend/src/shared/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../features/**",
+                "../../features/**",
+                "../../../features/**",
+                "../entities/**",
+                "../../entities/**",
+                "../../../entities/**",
+                "@/features/**",
+                "@/entities/**",
+              ],
+              message: "Shared frontend cannot import features or entities.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["packages/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../../apps/**", "../../../apps/**", "@/apps/**"],
+              message: "Shared packages must not import application code.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["apps/api/http/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../infra/**", "../../infra/**", "../../../infra/**"],
+              message: "API HTTP cannot import infrastructure.",
             },
           ],
         },
