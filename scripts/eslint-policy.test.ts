@@ -16,10 +16,10 @@ void describe("repository ESLint policy", () => {
     );
   });
 
-  void test("rejects dependencies that violate API layer boundaries", async () => {
+  void test("rejects domain imports of infrastructure", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      'import { repository } from "../../infra/db/repositories/user-repository";\nexport { repository };',
+      'import { repository } from "../../infra/user-repository";\nexport { repository };',
       { filePath: "apps/api/domain/users/service.ts" },
     );
 
@@ -31,7 +31,7 @@ void describe("repository ESLint policy", () => {
     );
   });
 
-  void test("allows the health integration test to import its router", async () => {
+  void test("allows health tests to import the router", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
       'import { routes } from "../../http/router";\nexport { routes };',
@@ -83,13 +83,14 @@ function Example() {
     );
   });
 
-  void test("rejects frontend features importing App Router pages", async () => {
+  void test("rejects features importing App Router pages", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
       `import Page from "../../app/page";
 export { Page };`,
       {
-        filePath: "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx",
+        filePath:
+          "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx",
       },
     );
 
