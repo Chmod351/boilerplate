@@ -1,9 +1,8 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
-import boundaries from "eslint-plugin-boundaries";
-import jsxA11y from "eslint-plugin-jsx-a11y";
-import react from "eslint-plugin-react";
+import nextVitals from "eslint-config-next/core-web-vitals";
 import reactHooks from "eslint-plugin-react-hooks";
+import boundaries from "eslint-plugin-boundaries";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -16,6 +15,10 @@ const strictRules = Object.assign(
 
 export default defineConfig([
   js.configs.recommended,
+  ...nextVitals.map((config) => ({
+    ...config,
+    files: ["apps/frontend/**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
+  })),
   {
     files: ["**/*.{ts,tsx,mts}"],
     languageOptions: {
@@ -28,9 +31,6 @@ export default defineConfig([
     plugins: {
       "@typescript-eslint": tseslint.plugin,
       boundaries,
-      react,
-      "react-hooks": reactHooks,
-      "jsx-a11y": jsxA11y,
     },
     settings: {
       "boundaries/files": [
@@ -232,13 +232,20 @@ export default defineConfig([
     },
   },
   {
+    ...reactHooks.configs.flat["recommended-latest"],
+    files: ["apps/frontend/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      ...reactHooks.configs.flat["recommended-latest"].rules,
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+      "react-hooks/set-state-in-effect": "error",
+    },
+  },
+  {
     files: ["apps/frontend/**/*.{ts,tsx}"],
     settings: { react: { version: "19.2" } },
     rules: {
-      ...react.configs.flat.recommended.rules,
-      ...react.configs.flat["jsx-runtime"].rules,
-      ...reactHooks.configs.flat.recommended.rules,
-      ...jsxA11y.flatConfigs.recommended.rules,
+      "@next/next/no-html-link-for-pages": "off",
       "react/jsx-no-useless-fragment": "error",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "error",
