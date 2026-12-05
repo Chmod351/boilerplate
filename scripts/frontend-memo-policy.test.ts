@@ -10,7 +10,8 @@ void describe("frontend memoization policies", () => {
 function Example() {
   const value = useMemo(() => Date.now(), []);
   return <span>{value}</span>;
-}`,
+}
+export { Example };`,
       { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
@@ -28,7 +29,7 @@ function Example() {
       `import { useMemo } from "react";
 function Example() {
   const value = useMemo(() => {
-    Math.random();
+    void Math.random();
   }, []);
   return <span>{String(value)}</span>;
 }`,
