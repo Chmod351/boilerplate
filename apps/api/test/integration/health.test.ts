@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { routes } from "../../http/router";
 
 describe("health response contract", () => {
-  test("uses the stable health payload", async () => {
-    const response = Response.json({ status: "ok", service: "api" });
+  test("returns the stable health payload", async () => {
+    const response = routes.health.handler();
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: "ok", service: "api" });
