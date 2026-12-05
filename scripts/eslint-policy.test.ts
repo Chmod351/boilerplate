@@ -41,6 +41,9 @@ void describe("repository ESLint policy", () => {
     assert.equal(result?.errorCount, 0);
   });
 
+});
+
+void describe("frontend ESLint policies", () => {
   void test("requires complete useEffect dependency arrays", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
