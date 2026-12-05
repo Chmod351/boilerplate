@@ -30,11 +30,5 @@ jobs:
         run: bun run build
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
-      - name: Check formatting
-        run: bun run format:check
-      - name: Lint
-        run: bun run lint
-      - name: Typecheck
-        run: bun run typecheck
-      - name: Tests
-        run: bun run test
+      - name: Run shared quality checks
+        run: bun run quality:checks
