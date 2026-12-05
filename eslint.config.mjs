@@ -67,16 +67,46 @@ export default defineConfig([
       "boundaries/dependencies": ["error", {
         default: "disallow",
         policies: [
-          { from: { element: { type: "frontend-route" } }, allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
-          { from: { element: { type: "frontend-feature" } }, allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
-          { from: { element: { type: "frontend-entity" } }, allow: { to: { element: { types: ["frontend-entity", "frontend-shared"] } } },
-          { from: { element: { type: "frontend-shared" } }, allow: { to: { element: { type: "frontend-shared" } } },
-          { from: { element: { type: "api-entry" } }, allow: { to: { element: { types: ["api-http", "api-config"] } } },
-          { from: { element: { type: "api-http" } }, allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
-          { from: { element: { type: "api-domain" } }, allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
-          { from: { element: { type: "api-infra" } }, allow: { to: { element: { types: ["api-domain", "api-shared", "api-infra"] } } },
-          { from: { element: { type: "api-shared" } }, allow: { to: { element: { type: "api-shared" } } },
-          { from: { element: { type: "shared-package" } }, allow: { to: { element: { type: "shared-package" } } }
+          {
+            from: { element: { type: "frontend-route" } },
+            allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
+          },
+          {
+            from: { element: { type: "frontend-feature" } },
+            allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
+          },
+          {
+            from: { element: { type: "frontend-entity" } },
+            allow: { to: { element: { types: ["frontend-entity", "frontend-shared"] } } },
+          },
+          {
+            from: { element: { type: "frontend-shared" } },
+            allow: { to: { element: { type: "frontend-shared" } } },
+          },
+          {
+            from: { element: { type: "api-entry" } },
+            allow: { to: { element: { types: ["api-http", "api-config"] } } },
+          },
+          {
+            from: { element: { type: "api-http" } },
+            allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
+          },
+          {
+            from: { element: { type: "api-domain" } },
+            allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
+          },
+          {
+            from: { element: { type: "api-infra" } },
+            allow: { to: { element: { types: ["api-domain", "api-shared", "api-infra"] } } },
+          },
+          {
+            from: { element: { type: "api-shared" } },
+            allow: { to: { element: { type: "api-shared" } } },
+          },
+          {
+            from: { element: { type: "shared-package" } },
+            allow: { to: { element: { type: "shared-package" } } },
+          }
         ]
       }]
     }
