@@ -7,12 +7,13 @@ const eslint = new ESLint();
 async function assertBoundaryViolation(
   source: string,
   filePath: string,
+  ruleId: string,
 ): Promise<void> {
   const [result] = await eslint.lintText(source, { filePath });
 
   assert.ok(
     result?.messages.some(
-      (message) => message.ruleId === "boundaries/dependencies",
+      (message) => message.ruleId === ruleId,
     ),
     JSON.stringify(result?.messages),
   );
@@ -23,6 +24,7 @@ void describe("repository architecture boundaries", () => {
     await assertBoundaryViolation(
       'import Feature from "../features/fixture/architecture-policy.fixture";\nexport { Feature };',
       "apps/frontend/src/shared/architecture-policy.fixture.ts",
+      "no-restricted-imports",
     );
   });
 
@@ -30,6 +32,7 @@ void describe("repository architecture boundaries", () => {
     await assertBoundaryViolation(
       'import { env } from "../../apps/api/env";\nexport { env };',
       "packages/shared/types.ts",
+      "no-restricted-imports",
     );
   });
 
@@ -37,6 +40,7 @@ void describe("repository architecture boundaries", () => {
     await assertBoundaryViolation(
       'import { database } from "../infra/db";\nexport { database };',
       "apps/api/http/router.ts",
+      "no-restricted-imports",
     );
   });
 });
