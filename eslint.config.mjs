@@ -233,8 +233,10 @@ export default defineConfig([
   },
   {
     files: ["apps/frontend/**/*.{ts,tsx}"],
+    settings: { react: { version: "19.2" } },
     rules: {
       ...react.configs.flat.recommended.rules,
+      ...react.configs.flat["jsx-runtime"].rules,
       ...reactHooks.configs.flat.recommended.rules,
       ...jsxA11y.flatConfigs.recommended.rules,
       "react/jsx-no-useless-fragment": "error",
