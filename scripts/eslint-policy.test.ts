@@ -84,6 +84,50 @@ function Example() {
     );
   });
 
+
+  void test("rejects synchronous state updates inside useEffect", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      `import { useEffect, useState } from "react";
+function Example() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setCount(count + 1);
+  }, [count]);
+  return <span>{count}</span>;
+}`,
+      { filePath: "apps/frontend/src/app/page.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/set-state-in-effect",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
+  void test("rejects useMemo callbacks without a returned value", async () => {
+    const eslint = new ESLint();
+    const [result] = await eslint.lintText(
+      `import { useMemo } from "react";
+function Example() {
+  const value = useMemo(() => {
+    Math.random();
+  }, []);
+  return <span>{String(value)}</span>;
+}`,
+      { filePath: "apps/frontend/src/app/page.tsx" },
+    );
+
+    assert.ok(
+      result?.messages.some(
+        (message) => message.ruleId === "react-hooks/use-memo",
+      ),
+      JSON.stringify(result?.messages),
+    );
+  });
+
   void test("rejects features importing App Router pages", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
