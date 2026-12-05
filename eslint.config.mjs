@@ -189,6 +189,26 @@ export default defineConfig([
     },
   },
   {
+    files: ["apps/api/domain/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../../infra/**",
+                "../../../infra/**",
+                "../../../../infra/**",
+              ],
+              message: "API domain code must depend on abstractions, not infrastructure.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["apps/api/**/*.ts"],
     rules: {
       "@typescript-eslint/explicit-function-return-type": [
