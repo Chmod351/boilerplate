@@ -1,2 +1,9 @@
 node_modules/
 .claude/
+
+# Generated build output
+**/.next/
+**/dist/
+**/build/
+**/out/
+**/coverage/
