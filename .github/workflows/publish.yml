@@ -30,5 +30,7 @@ jobs:
         run: bun run build
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
+      - name: Temporary formatter output
+        run: bunx prettier eslint.config.mjs --write && git diff -- eslint.config.mjs
       - name: Run shared quality checks
         run: bun run quality:checks
