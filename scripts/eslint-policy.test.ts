@@ -53,7 +53,7 @@ function Example({ value }: { value: string }) {
   }, []);
   return null;
 }`,
-      { filePath: "apps/frontend/src/features/example/example.tsx" },
+      { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
     assert.ok(
@@ -72,7 +72,7 @@ function Example() {
   const value = useMemo(() => Date.now(), []);
   return <span>{value}</span>;
 }`,
-      { filePath: "apps/frontend/src/features/example/example.tsx" },
+      { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
     assert.ok(
@@ -86,9 +86,9 @@ function Example() {
   void test("rejects frontend features importing App Router pages", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText(
-      `import Page from "../../app/page";
+      `import Page from "./page";
 export { Page };`,
-      { filePath: "apps/frontend/src/features/example/example.tsx" },
+      { filePath: "apps/frontend/src/app/layout.tsx" },
     );
 
     assert.ok(
