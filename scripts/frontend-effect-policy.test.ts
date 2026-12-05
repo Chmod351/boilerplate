@@ -12,7 +12,8 @@ function Example({ value }: { value: string }) {
     document.title = value;
   }, []);
   return null;
-}`,
+}
+export { Example };`,
       { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
@@ -34,7 +35,8 @@ function Example() {
     setCount(count + 1);
   }, [count]);
   return <span>{count}</span>;
-}`,
+}
+export { Example };`,
       { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
