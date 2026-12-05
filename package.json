@@ -6,12 +6,15 @@
     "packages/*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "prepare": "husky",
+    "build": "bun run --filter @boilerplate/api build && bun run --filter @boilerplate/frontend build",
+    "typecheck": "bun run --filter @boilerplate/api typecheck && bun run --filter @boilerplate/frontend typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
     "test": "bun test",
-    "verify": "bun run typecheck && bun run lint && bun run format:check && bun run test"
+    "verify": "bun run build && bun run quality:checks",
+    "quality:checks": "bun run format:check && bun run lint && bun run typecheck && bun run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -21,6 +24,10 @@
     "globals": "^17.15.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.0",
-    "typescript-eslint": "^8.74.0"
+    "husky": "^9.1.7",
+    "typescript-eslint": "^8.74.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2"
   }
 }
