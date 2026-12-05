@@ -262,7 +262,10 @@ export default defineConfig([
   },
 
   {
-    files: ["apps/frontend/src/features/**/*.tsx", "apps/frontend/src/features/**/*.ts"],
+    files: [
+      "apps/frontend/src/features/**/*.tsx",
+      "apps/frontend/src/features/**/*.ts",
+    ],
     rules: {
       "no-restricted-imports": [
         "error",
