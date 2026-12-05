@@ -1,4 +1,5 @@
 import { env } from "./env";
+import { handleServerError } from "./http/error-handler";
 import { routes } from "./http/router";
 
 const server = Bun.serve({
@@ -10,10 +11,7 @@ const server = Bun.serve({
       [routes.health.method]: routes.health.handler,
     },
   },
-  error(error) {
-    console.error("[api:error]", error);
-    return Response.json({ error: "Internal Server Error" }, { status: 500 });
-  },
+  error: handleServerError,
 });
 
 console.info(`API listening on http://${server.hostname}:${server.port}`);
