@@ -277,8 +277,7 @@ export default defineConfig([
                 "../../../../app/**",
                 "@/app/**",
               ],
-              message:
-                "Frontend features cannot import route modules.",
+              message: "Frontend features cannot import route modules.",
             },
           ],
         },
@@ -303,8 +302,7 @@ export default defineConfig([
                 "@/features/**",
                 "@/entities/**",
               ],
-              message:
-                "Shared frontend cannot import features or entities.",
+              message: "Shared frontend cannot import features or entities.",
             },
           ],
         },
