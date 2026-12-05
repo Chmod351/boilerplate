@@ -14,4 +14,6 @@ const server = Bun.serve({
   error: handleServerError,
 });
 
-console.info(`API listening on http://${server.hostname}:${server.port}`);
+console.warn(
+  `API listening on http://${server.hostname ?? env.API_HOST}:${server.port ?? env.API_PORT}`,
+);
