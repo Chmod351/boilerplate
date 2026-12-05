@@ -279,7 +279,7 @@ export default defineConfig([
                 "@/app/**",
               ],
               message:
-                "Frontend features must not depend on App Router page or layout modules.",
+                "Frontend features cannot import route modules.",
             },
           ],
         },
@@ -306,7 +306,7 @@ export default defineConfig([
                 "@/entities/**",
               ],
               message:
-                "Frontend shared modules cannot depend on features or entities.",
+                "Shared frontend cannot import features or entities.",
             },
           ],
         },
@@ -337,8 +337,12 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: ["../infra/**", "../../infra/**", "../../../infra/**"],
-              message: "API HTTP modules must depend on domain abstractions, not infrastructure.",
+              group: [
+                "../infra/**",
+                "../../infra/**",
+                "../../../infra/**",
+              ],
+              message: "API HTTP cannot import infrastructure.",
             },
           ],
         },
