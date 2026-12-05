@@ -1,10 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import {
-  getStatusBadgeLabel,
-  StatusBadge,
-} from "../src/shared/StatusBadge";
+import { getStatusBadgeLabel, StatusBadge } from "../src/shared/StatusBadge";
 
 void describe("frontend starter tests", () => {
   void test("renders a status component with accessible semantics", () => {
