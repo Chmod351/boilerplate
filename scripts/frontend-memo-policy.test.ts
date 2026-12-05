@@ -37,7 +37,7 @@ function Example() {
 
     assert.ok(
       result?.messages.some(
-        (message) => message.ruleId === "react-hooks/use-memo",
+        (message) => message.ruleId === "react-hooks/void-use-memo",
       ),
       JSON.stringify(result?.messages),
     );
