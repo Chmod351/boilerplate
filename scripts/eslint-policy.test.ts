@@ -40,7 +40,6 @@ void describe("repository ESLint policy", () => {
 
     assert.equal(result?.errorCount, 0);
   });
-
 });
 
 void describe("frontend ESLint policies", () => {
