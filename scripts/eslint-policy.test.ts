@@ -7,10 +7,9 @@ describe("repository ESLint policy", () => {
     const [result] = await eslint.lintText("throw \"literal\";", {
       filePath: "apps/api/domain/users/__policy_fixture__.ts",
     });
+    const ruleIds = result?.messages.map((message) => message.ruleId);
 
-    expect(result?.messages.some((message) =>
-      message.ruleId === "@typescript-eslint/only-throw-error"
-    )).toBe(true);
+    expect(ruleIds).toContain("@typescript-eslint/only-throw-error");
   });
 
   test("rejects forbidden relative import traversal", async () => {
@@ -18,13 +17,11 @@ describe("repository ESLint policy", () => {
     const [result] = await eslint.lintText(
       'import { forbidden } from "../../api/domain/users/rules";',
       {
-        filePath:
-          "apps/frontend/src/features/__policy_fixture__/entry.ts",
+        filePath: "apps/frontend/src/features/__policy_fixture__/entry.ts",
       },
     );
+    const ruleIds = result?.messages.map((message) => message.ruleId);
 
-    expect(result?.messages.some((message) =>
-      message.ruleId === "no-restricted-imports"
-    )).toBe(true);
+    expect(ruleIds).toContain("no-restricted-imports");
   });
 });
