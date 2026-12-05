@@ -88,7 +88,9 @@ function Example() {
     const [result] = await eslint.lintText(
       `import Page from "../../app/page";
 export { Page };`,
-      { filePath: "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx" },
+      {
+        filePath: "apps/frontend/src/features/fixture/architecture-policy.fixture.tsx",
+      },
     );
 
     assert.ok(
