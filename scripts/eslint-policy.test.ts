@@ -4,7 +4,7 @@ import { describe, expect, test } from "bun:test";
 describe("repository ESLint policy", () => {
   test("rejects throw literals in API code", async () => {
     const eslint = new ESLint();
-    const [result] = await eslint.lintText("throw \"literal\";", {
+    const [result] = await eslint.lintText('throw "literal";', {
       filePath: "apps/api/domain/users/__policy_fixture__.ts",
     });
     const ruleIds = result?.messages.map((message) => message.ruleId);
