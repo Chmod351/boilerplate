@@ -32,7 +32,8 @@ function Example() {
     void Math.random();
   }, []);
   return <span>{String(value)}</span>;
-}`,
+}
+export { Example };`,
       { filePath: "apps/frontend/src/app/page.tsx" },
     );
 
