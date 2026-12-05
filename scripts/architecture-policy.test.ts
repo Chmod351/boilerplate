@@ -12,9 +12,7 @@ async function assertBoundaryViolation(
   const [result] = await eslint.lintText(source, { filePath });
 
   assert.ok(
-    result?.messages.some(
-      (message) => message.ruleId === ruleId,
-    ),
+    result?.messages.some((message) => message.ruleId === ruleId),
     JSON.stringify(result?.messages),
   );
 }
@@ -22,7 +20,8 @@ async function assertBoundaryViolation(
 void describe("repository architecture boundaries", () => {
   void test("shared frontend modules cannot import features", async () => {
     await assertBoundaryViolation(
-      'import Feature from "../features/fixture/architecture-policy.fixture";\nexport { Feature };',
+      `import Feature from "../features/fixture/architecture-policy.fixture";
+export { Feature };`,
       "apps/frontend/src/shared/architecture-policy.fixture.ts",
       "no-restricted-imports",
     );
@@ -30,7 +29,8 @@ void describe("repository architecture boundaries", () => {
 
   void test("shared packages cannot import application code", async () => {
     await assertBoundaryViolation(
-      'import { env } from "../../apps/api/env";\nexport { env };',
+      `import { env } from "../../apps/api/env";
+export { env };`,
       "packages/shared/types.ts",
       "no-restricted-imports",
     );
@@ -38,7 +38,8 @@ void describe("repository architecture boundaries", () => {
 
   void test("API HTTP modules cannot import infrastructure", async () => {
     await assertBoundaryViolation(
-      'import { database } from "../infra/db";\nexport { database };',
+      `import { database } from "../infra/db";
+export { database };`,
       "apps/api/http/router.ts",
       "no-restricted-imports",
     );
