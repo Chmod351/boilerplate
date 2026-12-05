@@ -7,3 +7,8 @@ node_modules/
 **/build/
 **/out/
 **/coverage/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
