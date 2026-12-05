@@ -27,6 +27,7 @@ void describe("repository ESLint policy", () => {
       result?.messages.some(
         (message) => message.ruleId === "boundaries/dependencies",
       ),
+      JSON.stringify(result?.messages),
     );
   });
 
