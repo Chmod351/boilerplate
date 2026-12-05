@@ -25,12 +25,24 @@ export default defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { "@typescript-eslint": tseslint.plugin, boundaries, react, "react-hooks": reactHooks, "jsx-a11y": jsxA11y },
+    plugins: {
+      "@typescript-eslint": tseslint.plugin,
+      boundaries,
+      react,
+      "react-hooks": reactHooks,
+      "jsx-a11y": jsxA11y,
+    },
     settings: {
       "boundaries/elements": [
         { type: "frontend-route", pattern: "apps/frontend/src/app/**/*" },
-        { type: "frontend-feature", pattern: "apps/frontend/src/features/*/**/*" },
-        { type: "frontend-entity", pattern: "apps/frontend/src/entities/*/**/*" },
+        {
+          type: "frontend-feature",
+          pattern: "apps/frontend/src/features/*/**/*",
+        },
+        {
+          type: "frontend-entity",
+          pattern: "apps/frontend/src/entities/*/**/*",
+        },
         { type: "frontend-shared", pattern: "apps/frontend/src/shared/**/*" },
         { type: "api-entry", pattern: "apps/api/index.ts" },
         { type: "api-http", pattern: "apps/api/http/**/*" },
@@ -38,20 +50,48 @@ export default defineConfig([
         { type: "api-domain", pattern: "apps/api/domain/**/*" },
         { type: "api-infra", pattern: "apps/api/infra/**/*" },
         { type: "api-shared", pattern: "apps/api/shared/**/*" },
-        { type: "shared-package", pattern: "packages/*/**/*" }
-      ]
+        { type: "shared-package", pattern: "packages/*/**/*" },
+      ],
     },
     rules: {
       ...strictRules,
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
-      "@typescript-eslint/consistent-type-imports": ["error", { prefer: "type-imports", fixStyle: "separate-type-imports" }],
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports", fixStyle: "separate-type-imports" },
+      ],
       "@typescript-eslint/consistent-type-exports": "error",
       "@typescript-eslint/no-unnecessary-type-assertion": "error",
       "@typescript-eslint/no-unsafe-type-assertion": "error",
-      "@typescript-eslint/ban-ts-comment": ["error", { "ts-ignore": true, "ts-nocheck": true, "ts-expect-error": "allow-with-description", minimumDescriptionLength: 15 }],
-      "no-restricted-properties": ["error", { object: "process", property: "env", message: "Read process.env only in the validated env module." }],
-      "no-restricted-imports": ["error", { patterns: [{ group: ["../../*"], message: "Use a stable alias or an approved layer boundary." }] }],
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        {
+          "ts-ignore": true,
+          "ts-nocheck": true,
+          "ts-expect-error": "allow-with-description",
+          minimumDescriptionLength: 15,
+        },
+      ],
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "process",
+          property: "env",
+          message: "Read process.env only in the validated env module.",
+        },
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["../../*"],
+              message: "Use a stable alias or an approved layer boundary.",
+            },
+          ],
+        },
+      ],
       "no-floating-promises": "off",
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-misused-promises": "error",
@@ -59,69 +99,120 @@ export default defineConfig([
       "@typescript-eslint/return-await": ["error", "always"],
       "max-params": ["error", 4],
       "max-statements": ["error", 18],
-      "max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
-      "max-lines-per-function": ["error", { max: 60, skipBlankLines: true, skipComments: true }],
+      "max-lines": [
+        "error",
+        { max: 300, skipBlankLines: true, skipComments: true },
+      ],
+      "max-lines-per-function": [
+        "error",
+        { max: 60, skipBlankLines: true, skipComments: true },
+      ],
       complexity: ["error", 8],
       "max-depth": ["error", 3],
       "no-console": ["error", { allow: ["warn", "error"] }],
-      "boundaries/dependencies": ["error", {
-        default: "disallow",
-        policies: [
-          {
-            from: { element: { type: "frontend-route" } },
-            allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
-          },
-          {
-            from: { element: { type: "frontend-feature" } },
-            allow: { to: { element: { types: ["frontend-feature", "frontend-entity", "frontend-shared"] } } },
-          },
-          {
-            from: { element: { type: "frontend-entity" } },
-            allow: { to: { element: { types: ["frontend-entity", "frontend-shared"] } } },
-          },
-          {
-            from: { element: { type: "frontend-shared" } },
-            allow: { to: { element: { type: "frontend-shared" } } },
-          },
-          {
-            from: { element: { type: "api-entry" } },
-            allow: { to: { element: { types: ["api-http", "api-config"] } } },
-          },
-          {
-            from: { element: { type: "api-http" } },
-            allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
-          },
-          {
-            from: { element: { type: "api-domain" } },
-            allow: { to: { element: { types: ["api-domain", "api-shared"] } } },
-          },
-          {
-            from: { element: { type: "api-infra" } },
-            allow: { to: { element: { types: ["api-domain", "api-shared", "api-infra"] } } },
-          },
-          {
-            from: { element: { type: "api-shared" } },
-            allow: { to: { element: { type: "api-shared" } } },
-          },
-          {
-            from: { element: { type: "shared-package" } },
-            allow: { to: { element: { type: "shared-package" } } },
-          }
-        ]
-      }]
-    }
+      "boundaries/dependencies": [
+        "error",
+        {
+          default: "disallow",
+          policies: [
+            {
+              from: { element: { type: "frontend-route" } },
+              allow: {
+                to: {
+                  element: {
+                    types: [
+                      "frontend-feature",
+                      "frontend-entity",
+                      "frontend-shared",
+                    ],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: "frontend-feature" } },
+              allow: {
+                to: {
+                  element: {
+                    types: [
+                      "frontend-feature",
+                      "frontend-entity",
+                      "frontend-shared",
+                    ],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: "frontend-entity" } },
+              allow: {
+                to: {
+                  element: { types: ["frontend-entity", "frontend-shared"] },
+                },
+              },
+            },
+            {
+              from: { element: { type: "frontend-shared" } },
+              allow: { to: { element: { type: "frontend-shared" } } },
+            },
+            {
+              from: { element: { type: "api-entry" } },
+              allow: { to: { element: { types: ["api-http", "api-config"] } } },
+            },
+            {
+              from: { element: { type: "api-http" } },
+              allow: {
+                to: { element: { types: ["api-domain", "api-shared"] } },
+              },
+            },
+            {
+              from: { element: { type: "api-domain" } },
+              allow: {
+                to: { element: { types: ["api-domain", "api-shared"] } },
+              },
+            },
+            {
+              from: { element: { type: "api-infra" } },
+              allow: {
+                to: {
+                  element: { types: ["api-domain", "api-shared", "api-infra"] },
+                },
+              },
+            },
+            {
+              from: { element: { type: "api-shared" } },
+              allow: { to: { element: { type: "api-shared" } } },
+            },
+            {
+              from: { element: { type: "shared-package" } },
+              allow: { to: { element: { type: "shared-package" } } },
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     files: ["apps/api/**/*.ts"],
     rules: {
-      "@typescript-eslint/explicit-function-return-type": ["error", { allowExpressions: true, allowTypedFunctionExpressions: true }],
+      "@typescript-eslint/explicit-function-return-type": [
+        "error",
+        { allowExpressions: true, allowTypedFunctionExpressions: true },
+      ],
       "@typescript-eslint/explicit-module-boundary-types": "error",
       "@typescript-eslint/no-throw-literal": "error",
-      "no-restricted-syntax": ["error",
-        { selector: "CallExpression[callee.name='setTimeout']", message: "Use an explicit scheduler abstraction only where needed." },
-        { selector: "CallExpression[callee.name='setInterval']", message: "Use an explicit scheduler abstraction only where needed." }
-      ]
-    }
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.name='setTimeout']",
+          message: "Use an explicit scheduler abstraction only where needed.",
+        },
+        {
+          selector: "CallExpression[callee.name='setInterval']",
+          message: "Use an explicit scheduler abstraction only where needed.",
+        },
+      ],
+    },
   },
   {
     files: ["apps/frontend/**/*.{ts,tsx}"],
@@ -140,11 +231,22 @@ export default defineConfig([
       "jsx-a11y/click-events-have-key-events": "error",
       "jsx-a11y/interactive-supports-focus": "error",
       "jsx-a11y/no-autofocus": "error",
-      "jsx-a11y/no-static-element-interactions": "error"
-    }
+      "jsx-a11y/no-static-element-interactions": "error",
+    },
   },
   { files: ["**/env.ts"], rules: { "no-restricted-properties": "off" } },
-  { files: ["**/*.mjs", "**/*.cjs", "**/*.js"], languageOptions: { globals: globals.node } },
+  {
+    files: ["**/*.mjs", "**/*.cjs", "**/*.js"],
+    languageOptions: { globals: globals.node },
+  },
   prettier,
-  globalIgnores(["**/node_modules/**", "**/.next/**", "**/dist/**", "**/build/**", "**/out/**", "**/next-env.d.ts", "**/bun.lock"])
+  globalIgnores([
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/out/**",
+    "**/next-env.d.ts",
+    "**/bun.lock",
+  ]),
 ]);

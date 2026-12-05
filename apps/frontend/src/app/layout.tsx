@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   description: "TypeScript monorepo foundation",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="es">
       <body>{children}</body>
