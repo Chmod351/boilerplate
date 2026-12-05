@@ -337,11 +337,7 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: [
-                "../infra/**",
-                "../../infra/**",
-                "../../../infra/**",
-              ],
+              group: ["../infra/**", "../../infra/**", "../../../infra/**"],
               message: "API HTTP cannot import infrastructure.",
             },
           ],
