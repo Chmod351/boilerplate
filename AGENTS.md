@@ -1,32 +1,62 @@
-# AGENTS.md
+# Repository Agent Instructions
+
+## Entry Point
+
+1. Read this file and `README.md`.
+2. Read `docs/architecture.md` before changing boundaries or cross-layer behavior.
+3. Find the relevant skill in `skills/README.md` and read its `SKILL.md` plus
+   references required by the task.
+4. Inspect existing implementation and tests before proposing abstractions.
+
+## Version-Matched Framework Documentation
+
+- Before changing frontend framework code, read the installed versions from
+  `apps/frontend/package.json`; do not assume APIs from a newer release.
+- For Next.js, consult the documentation bundled with the installed package at
+  `apps/frontend/node_modules/next/dist/docs/` before relying on remembered
+  APIs or examples from another version.
+- Next.js 16.5+ may manage framework-specific agent instructions in this file.
+  Preserve repository instructions and review any generated changes rather than
+  blindly accepting them.
+- Verify framework behavior with the installed version's build, lint, and tests.
 
 ## Stack & Commands
 
-- Runtime/package manager: Bun (`bun.lock`).
-- Always run checks before finishing a task:
-  - `bun run typecheck`
-  - `bun run lint`
-  - `bun run test`
+- Runtime and package manager: Bun; exact version is in `.bun-version`.
+- Install with `bun install --frozen-lockfile` in CI.
+- Run `bun run verify` before handing off a change.
+- Never claim a command passed unless it was actually executed; report commands and
+  results, including checks not run.
 
-## Skills (Read Before Editing)
+## Architecture
 
-Consult the relevant skill in `.agents/skills/` before implementing changes:
+- Keep frontend, API, and shared package boundaries enforced by ESLint.
+- Follow dependency direction documented in `docs/architecture.md`.
+- Validate external input at boundaries; do not read process environment outside the
+  validated environment module.
+- Keep changes scoped. Avoid speculative abstractions and unrelated refactors.
 
-- TypeScript design, types, and errors: `.agents/skills/typescript-best-practices/SKILL.md`
-- Tests and test quality: `.agents/skills/testing-best-practices/SKILL.md`
-- Module structure and scope boundaries: `.agents/skills/code-structure/SKILL.md`
-- Root-cause debugging: `.agents/skills/debugging/SKILL.md`
+## Change Discipline
 
-## Workspace Layout & Layer Boundaries
+- State acceptance criteria before implementation for non-trivial tasks.
+- Prefer a regression test for every fixed defect.
+- For mechanically detectable constraints, add a deterministic rule and a negative
+  fixture proving it rejects the violation.
+- Do not bypass lint, type checks, tests, hooks, or CI to make a change pass.
+- Stop and ask before broad changes that exceed the requested scope.
 
-- `apps/api/`: Backend service (`domain/`, `http/`, `infra/`, `shared/`, `test/`).
-  - Dependency direction: `http` -> `domain` <- `infra` (`domain/` must never import `http/` or `infra/`).
-- `apps/frontend/`: Next.js frontend application.
-- `packages/shared/`: Cross-app shared constants and types (`const.ts`, `types.ts`).
-- `.agents/skills/adr/`: Accepted Architecture Decision Records — read before changing schema, auth, or workspace boundaries.
+## AI Error Prevention
 
-## Rules
+When an agent makes a significant, repeatable mistake, document it in
+`docs/ai/ERRORS.md`: observed failure, root cause, correction, and prevention.
+Promote the lesson to a regression test or deterministic rule whenever possible;
+use a skill for contextual procedures and update this file only for durable
+repository-wide instructions. Do not record trivial typos.
 
-- Keep changes strictly scoped to the requested task; do not refactor unrelated code.
-- Do not add speculative abstractions or unrequested dependencies.
-- Report exact commands run and their results when finishing.
+## Definition of Done
+
+- Behavior and acceptance criteria are covered by tests.
+- Formatting, lint, typecheck, and tests pass.
+- The diff contains only intended changes.
+- Documentation and error-prevention rules are updated when the change requires them.
+- Final report states exact verification results and remaining limitations.

@@ -1,2 +1,17 @@
 node_modules/
 .claude/
+
+# Generated build output
+**/.next/
+**/dist/
+**/build/
+**/out/
+**/coverage/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental build cache
+**/*.tsbuildinfo

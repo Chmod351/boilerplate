@@ -1,2 +1,1 @@
-npm run validate-skills
-npm run lint
+bun run verify
