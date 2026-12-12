@@ -19,11 +19,12 @@ No hubo colapso total ni código ilegible, pero sí el clásico desvío silencio
 
 tengo que incoporar de entrada en la planificacion de las validaciones, cantidad de caracteres minimos y maximos puede haber
 
-``
+```
 export const boundedString = (min: number, max: number) =>
   z.string().trim().min(min).max(max);
 
 export const optionalBoundedString = (min: number, max: number) =>
   z.string().trim().min(min).max(max).optional();
-`` 
+```
+
 tengo que armarle ya un errror handlers 
