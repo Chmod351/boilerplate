@@ -15,3 +15,15 @@ No hubo colapso total ni código ilegible, pero sí el clásico desvío silencio
 * **Helpers de respuesta y error desde el día uno:** estandarizar el parseo/armado de respuestas y errores evita que la IA reimplemente formatos, códigos y tipos de error a mano en cada endpoint.
 * **Legibilidad no es arquitectura:** que un MVP escrito por IA sea legible y corra bien no significa que las fronteras estén limpias; hay que auditar y ajustar antes de escalar o copiar el patrón al siguiente proyecto.
 * **Iterar sin drama:** mover archivos entre capas para ordenar el boilerplate es parte normal del proceso cuando se aprende cómo se comporta el modelo sin guardrails estrictos.
+
+
+tengo que incoporar de entrada en la planificacion de las validaciones, cantidad de caracteres minimos y maximos puede haber
+
+``
+export const boundedString = (min: number, max: number) =>
+  z.string().trim().min(min).max(max);
+
+export const optionalBoundedString = (min: number, max: number) =>
+  z.string().trim().min(min).max(max).optional();
+`` 
+tengo que armarle ya un errror handlers 
