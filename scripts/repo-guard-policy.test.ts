@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { inspectEmptySource, inspectPackageManifest } from "./repo-guard-policies";
+import {
+  inspectEmptySource,
+  inspectPackageManifest,
+} from "./repo-guard-policies";
 
 void describe("repository guard policies", () => {
   void test("rejects empty TypeScript source files", () => {
