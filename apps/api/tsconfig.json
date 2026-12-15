@@ -10,13 +10,7 @@
     "target": "ESNext",
     "module": "Preserve",
     "moduleResolution": "bundler",
-    "noEmit": true,
-    "paths": {
-      "@boilerplate/shared": [
-        "../../packages/shared/index.ts"
-      ]
-    },
-    "baseUrl": "."
+    "noEmit": true
   },
   "include": [
     "**/*.ts",
