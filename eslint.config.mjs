@@ -614,6 +614,40 @@ export default defineConfig([
     },
   },
   {
+    files: ["apps/api/application/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../http/**",
+                "../../http/**",
+                "../../../http/**",
+                "**/http/**",
+                "@/http/**",
+                "~/http/**",
+              ],
+              message: "Application code must not depend on HTTP transport.",
+            },
+            {
+              group: [
+                "../infra/**",
+                "../../infra/**",
+                "../../../infra/**",
+                "**/infra/**",
+                "@/infra/**",
+                "~/infra/**",
+              ],
+              message: "Application code must depend on infrastructure ports only.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ["apps/api/http/**/*.ts"],
     rules: {
       "no-restricted-imports": [
@@ -630,6 +664,18 @@ export default defineConfig([
                 "drizzle-orm/*",
               ],
               message: "API HTTP cannot import infrastructure.",
+            },
+            {
+              group: [
+                "../domain/**",
+                "../../domain/**",
+                "../../../domain/**",
+                "**/domain/**",
+                "@/domain/**",
+                "~/domain/**",
+              ],
+              message:
+                "API HTTP must depend on application use cases, not domain implementation.",
             },
           ],
         },
