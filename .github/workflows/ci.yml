@@ -29,6 +29,10 @@ jobs:
         run: bun audit --audit-level=high
       - name: Build applications
         run: bun run build
+      - name: Preview formatter output
+        run: |
+          bunx prettier --write apps/api/http/response-handler.ts apps/api/tsconfig.json apps/frontend/tsconfig.json scripts/repo-guard-policies.ts scripts/repo-guard-policy.test.ts
+          git diff -- apps/api/http/response-handler.ts apps/api/tsconfig.json apps/frontend/tsconfig.json scripts/repo-guard-policies.ts scripts/repo-guard-policy.test.ts
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
       - name: Smoke test built API
