@@ -1,0 +1,11 @@
+import type { ApiErrorCode } from "@boilerplate/shared";
+
+export class ApplicationError extends Error {
+  readonly code: ApiErrorCode;
+
+  constructor(code: ApiErrorCode, message: string, cause?: Error) {
+    super(message, cause === undefined ? undefined : { cause });
+    this.name = "ApplicationError";
+    this.code = code;
+  }
+}
