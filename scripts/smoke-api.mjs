@@ -27,7 +27,9 @@ try {
 
   assert.ok(response, "Built API did not start within the timeout");
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { status: "ok", service: "api" });
+  assert.deepEqual(await response.json(), {
+    data: { status: "ok", service: "api" },
+  });
 } finally {
   server.kill();
 }

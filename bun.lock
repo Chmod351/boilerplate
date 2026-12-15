@@ -36,6 +36,7 @@
     "apps/api": {
       "name": "@boilerplate/api",
       "dependencies": {
+        "@boilerplate/shared": "workspace:*",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -46,6 +47,7 @@
     "apps/frontend": {
       "name": "@boilerplate/frontend",
       "dependencies": {
+        "@boilerplate/shared": "workspace:*",
         "next": "16.5.1",
         "react": "^19.2.4",
         "react-dom": "^19.2.4",
@@ -56,6 +58,12 @@
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "typescript": "^6.0.0",
+      },
+    },
+    "packages/shared": {
+      "name": "@boilerplate/shared",
+      "dependencies": {
+        "zod": "^4.6.7",
       },
     },
   },
@@ -95,6 +103,7 @@
     "@boilerplate/api": ["@boilerplate/api@workspace:apps/api"],
 
     "@boilerplate/frontend": ["@boilerplate/frontend@workspace:apps/frontend"],
+    "@boilerplate/shared": ["@boilerplate/shared@workspace:packages/shared"],
 
     "@boundaries/config": ["@boundaries/config@1.0.3", "", { "dependencies": { "@boundaries/elements": "3.3.4", "ajv": "6.15.0" } }, "sha512-T514t40kNQljLFGu++iBT99H9f12UYi/GtHT2JGgL6+PWrAeX5OM9wDFQAuBhOInLQYWCPBLLBexhXLKpLA0pw=="],
 
