@@ -93,16 +93,16 @@ export default defineConfig([
         { pattern: "drizzle.config.ts", category: "db-config" },
       ],
       "boundaries/elements": [
-        { type: "api-test", pattern: "apps/api/test" },
-        { type: "api-http", pattern: "apps/api/http" },
-        { type: "api-application", pattern: "apps/api/application" },
+        { type: "api-test", pattern: "apps/api/test/**" },
+        { type: "api-http", pattern: "apps/api/http/**" },
+        { type: "api-application", pattern: "apps/api/application/**" },
         {
           type: "api-domain",
-          pattern: "apps/api/domain/*",
+          pattern: "apps/api/domain/*/**",
           capture: ["context"],
         },
-        { type: "api-infra", pattern: "apps/api/infra" },
-        { type: "api-shared", pattern: "apps/api/shared" },
+        { type: "api-infra", pattern: "apps/api/infra/**" },
+        { type: "api-shared", pattern: "apps/api/shared/**" },
         { type: "frontend-test", pattern: "apps/frontend/test" },
         { type: "frontend-route", pattern: "apps/frontend/src/app" },
         {
@@ -116,8 +116,8 @@ export default defineConfig([
           capture: ["entity"],
         },
         { type: "frontend-shared", pattern: "apps/frontend/src/shared" },
-        { type: "shared-package", pattern: "packages/*" },
-        { type: "repo-script", pattern: "scripts" },
+        { type: "shared-package", pattern: "packages/*/**" },
+        { type: "repo-script", pattern: "scripts/**" },
       ],
     },
     rules: {
