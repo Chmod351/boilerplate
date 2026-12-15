@@ -29,10 +29,6 @@ jobs:
         run: bun audit --audit-level=high
       - name: Build applications
         run: bun run build
-      - name: Preview formatter output
-        run: |
-          bunx prettier --write eslint.config.mjs
-          git diff -- eslint.config.mjs
       - name: Ensure build does not modify tracked files
         run: git diff --exit-code
       - name: Smoke test built API
