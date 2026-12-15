@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "@boilerplate/shared";
+import type { ApiErrorCode } from "../../../../packages/shared";
 
 export class ApplicationError extends Error {
   readonly code: ApiErrorCode;
