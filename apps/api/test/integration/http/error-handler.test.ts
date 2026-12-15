@@ -3,7 +3,7 @@ import {
   API_ERROR_CODES,
   API_PROBLEM_MEDIA_TYPE,
   apiProblemDetailsSchema,
-} from "../../../../../packages/shared";
+} from "../../../../../packages/shared/index";
 import { ApplicationError } from "../../../application/errors/application-error";
 import type { Logger } from "../../../application/ports/logger";
 import { handleServerError } from "../../../http/error-handler";
