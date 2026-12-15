@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "adr-skill": {
+      "commit": "2fc2269f83b0d17b2a134ae644a8c0a08cb19e07",
+      "computedHash": "b1534f229ca185e3814d6e78db07ec0d3126472c608a0f00388b4a7f80ace2c7",
+      "skillPath": "skills/adr-skill/SKILL.md",
+      "source": "skillrecordings/adr-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

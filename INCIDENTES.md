@@ -39,6 +39,3 @@ bun run test
 ```
 
 CI uses a frozen Bun lockfile. Commit `bun.lock` whenever dependencies change.
-
-
-
