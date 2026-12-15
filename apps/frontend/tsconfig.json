@@ -32,17 +32,13 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "@boilerplate/shared": [
-        "../../packages/shared/index.ts"
       ]
     },
     "noFallthroughCasesInSwitch": true,
     "noPropertyAccessFromIndexSignature": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    "verbatimModuleSyntax": true,
-    "baseUrl": "."
+    "verbatimModuleSyntax": true
   },
   "include": [
     "next-env.d.ts",
