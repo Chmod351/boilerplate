@@ -16,7 +16,7 @@ export { Page };`,
 
     assert.ok(
       result?.messages.some(
-        (message) => message.ruleId === "no-restricted-imports",
+        (message) => message.ruleId === "boundaries/dependencies",
       ),
       JSON.stringify(result?.messages),
     );
