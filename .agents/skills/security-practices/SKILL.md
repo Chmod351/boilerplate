@@ -41,6 +41,33 @@ app.post("/users", (req, res) => {
 });
 ```
 
+### Bound Every User-Controlled Value
+
+**Every value whose content or magnitude can be influenced by a client or other untrusted source MUST have an explicit, domain-appropriate upper bound before it is processed, stored, logged, or forwarded.** This applies to every string, number, integer, array, object, identifier, date range, file, and nested structure.
+
+- Define per-field limits in the canonical runtime schema (Zod, Pydantic, etc.). Every string needs an explicit maximum length; required strings also need a meaningful minimum where appropriate. Every number needs finite/range constraints and integer constraints where appropriate.
+- Apply limits to product names, descriptions, emails, passwords, search terms, IDs, URLs, metadata, free-text fields, and optional fields. Optional means absent or nullable, not unbounded.
+- Bound arrays by item count and validate each item. Bound object shape/key counts and nested payload complexity where supported.
+- Enforce a maximum request-body size in bytes at the HTTP/server boundary before fully parsing or buffering. Reject oversized requests with HTTP 413. Cap file uploads and forwarded messages independently.
+- Frontend validation and HTML attributes such as `maxLength` improve UX only. Repeat authoritative validation on the backend for every request; clients can be bypassed.
+- Persist compatible limits in the database: use bounded column types where suitable and `CHECK` constraints for lengths and numeric ranges. Application validation does not replace database constraints. Keep schema limits aligned; never silently truncate.
+- Bound pagination, batch sizes, query filters, and bulk-operation counts. Use allowlists for fields/operators that cannot be safely represented by numeric bounds.
+- Do not assume a database, ORM, reverse proxy, or runtime automatically protects every upstream layer from oversized input. Set explicit limits at each relevant boundary.
+- Choose limits from product/domain requirements and storage/encoding semantics; do not impose one arbitrary global character count. Document unusually high limits.
+- Test values at the maximum, one unit above it, out-of-range numbers, oversized arrays, and oversized request bodies.
+
+Example (Zod):
+```ts
+const CreateProductSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(4_000),
+  price: z.number().finite().nonnegative().max(1_000_000),
+  tags: z.array(z.string().trim().min(1).max(40)).max(20),
+});
+```
+
+The frontend may reuse shared schemas for immediate feedback, but the API must parse untrusted input independently. Passwords also require explicit minimum and maximum lengths; never silently truncate credentials.
+
 ### Allowlist Over Denylist
 
 ```python
@@ -219,7 +246,7 @@ response.set_cookie(key="session", value=token,
 
 ## Rules
 
-1. **Validate all input server-side** — Pydantic, Zod, or equivalent
+1. **Validate and bound all input server-side** — every user-controlled value and request body needs explicit domain-appropriate limits; Pydantic, Zod, or equivalent
 2. **Allowlist over denylist** — validate against known-good values
 3. **Parameterize all queries** — never interpolate user input into SQL
 4. **Escape all output** — auto-escaping templates, CSP header

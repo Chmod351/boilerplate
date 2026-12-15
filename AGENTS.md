@@ -31,9 +31,28 @@
 ## Architecture
 
 - Keep frontend, API, and shared package boundaries enforced by ESLint.
+- Follow `HTTP -> application -> domain`; infrastructure implements application
+  ports, and the composition root wires concrete adapters.
+- Shared packages contain only cross-application contracts. Keep internal domain,
+  persistence, and implementation types with their owning modules.
+- Use the HTTP response/error handlers and the application Logger port; do not
+  construct response envelopes or write console output in individual routes.
+- Keep unit tests independent of HTTP transport; test routes, request logging, and
+  response serialization under `apps/api/test/integration`.
+- Keep domain errors in `domain/shared` or feature-local modules, application errors
+  in `application/errors`, and translate application errors to HTTP only at the
+  transport boundary.
+- Do not compare values directly to string literals; define named constants for
+  finite vocabularies. A `typeof` type guard is allowed.
 - Follow dependency direction documented in `docs/architecture.md`.
 - Validate external input at boundaries; do not read process environment outside the
   validated environment module.
+- Bound all untrusted input explicitly: every string and number needs domain-appropriate
+  length/range limits; arrays, nested structures, files, batches, pagination, and HTTP
+  request bodies need size/count limits. Frontend validation is UX only; enforce limits
+  again in the backend and, for persisted data, with database constraints. Read
+  `.agents/skills/security-practices/SKILL.md` for every task handling external input,
+  forms, API endpoints, persistence, or security-sensitive behavior.
 - Keep changes scoped. Avoid speculative abstractions and unrelated refactors.
 
 ## Change Discipline
@@ -60,3 +79,8 @@ repository-wide instructions. Do not record trivial typos.
 - The diff contains only intended changes.
 - Documentation and error-prevention rules are updated when the change requires them.
 - Final report states exact verification results and remaining limitations.
+
+## Completion gate
+
+Run `bun run verify` before reporting an implementation complete. Do not bypass
+formatting, lint, type checks, tests, or repository architecture policies.

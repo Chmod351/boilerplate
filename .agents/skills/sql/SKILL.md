@@ -133,7 +133,27 @@ Same applies to arithmetic (`price / 100 > 50` → `price > 5000`) and implicit 
 
 NULL breaks equality (`NULL != NULL`) and forces three-valued logic everywhere. Make every column NOT NULL unless it's genuinely optional.
 
-### 9. Pre-Aggregate Before Joining Two "Many" Tables
+### 9. Bound Data at Application and Database Boundaries
+
+Every user-controlled value persisted through SQL/ORM code must have an explicit, domain-specific bound. This applies to all strings and numeric values, not only obvious fields such as names or prices.
+
+- Define maximum lengths for every string column (including descriptions, password hashes, identifiers, URLs, metadata, and optional text). Prefer `VARCHAR(n)` where appropriate; for `TEXT`, enforce a documented `CHECK (char_length(column) <= n)` when a hard limit is required.
+- Add `CHECK` constraints for numeric ranges, positive/nonnegative values, precision/scale, and domain-specific limits. Choose types that cannot overflow the intended range.
+- Bound arrays and JSONB through application schemas; JSON types alone do not impose safe payload size, nesting, or collection-count limits.
+- Keep database constraints aligned with API schema limits. Validate before persistence and retain DB constraints as defense in depth; never silently truncate.
+- Bound query pagination, batch inserts/updates, bulk deletes, and parameter-list sizes.
+- Set request-body limits at the HTTP boundary too; a column constraint is too late to protect parsing, memory allocation, or upstream services.
+- Choose limits per field from product requirements, not one arbitrary length for every column. Test the maximum and first rejected value.
+
+```sql
+CREATE TABLE products (
+    name VARCHAR(120) NOT NULL,
+    description TEXT NOT NULL CHECK (char_length(description) <= 4000),
+    price NUMERIC(12,2) NOT NULL CHECK (price BETWEEN 0 AND 1000000)
+);
+```
+
+### 10. Pre-Aggregate Before Joining Two "Many" Tables
 
 Joining `orders` and `refunds` both via `customer_id` creates a Cartesian product per customer — aggregates inflate silently.
 
@@ -153,7 +173,7 @@ LEFT JOIN (SELECT customer_id, SUM(refund) AS refunds FROM refunds GROUP BY cust
   ON c.id = r.customer_id;
 ```
 
-### 10. Safe Migrations — Three Things
+### 11. Safe Migrations — Three Things
 
 Three patterns that prevent production outages. See SCHEMA-DESIGN.md for full migration playbook.
 
@@ -214,7 +234,8 @@ Always inspect what your ORM generates. See ORM-PATTERNS.md for full details.
 4. **ORMs:** Never rely on lazy loading. Always specify the eager-loading strategy for your ORM. Enable SQL logging in dev. Never query in a loop — read many Parquet files in one DuckDB scan.
 5. **Transactions:** Keep them short. Use `SERIALIZABLE` for financial/inventory operations. Lock rows in consistent order. Set `statement_timeout` and `idle_in_transaction_session_timeout`.
 6. **Migrations:** Constant-default columns are instant (PG 11+); use three-step (nullable → backfill → constrain) for volatile/computed defaults or row-derived backfills. `CREATE INDEX CONCURRENTLY`. `ADD CONSTRAINT NOT VALID` then `VALIDATE` separately. Always `SET lock_timeout`.
-7. **Measure, don't guess:** Run `EXPLAIN ANALYZE` before and after index changes. Run `ANALYZE` after bulk loads.
+7. **Bounds:** Every persisted user-controlled string and number has domain-specific length/range constraints; request bodies, arrays, batches, and pagination are bounded too. Never rely on frontend validation alone.
+8. **Measure, don't guess:** Run `EXPLAIN ANALYZE` before and after index changes. Run `ANALYZE` after bulk loads.
 
 ## Reference Files
 
