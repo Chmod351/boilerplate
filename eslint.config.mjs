@@ -640,7 +640,8 @@ export default defineConfig([
                 "@/infra/**",
                 "~/infra/**",
               ],
-              message: "Application code must depend on infrastructure ports only.",
+              message:
+                "Application code must depend on infrastructure ports only.",
             },
           ],
         },
@@ -674,7 +675,8 @@ export default defineConfig([
                 "@/domain/**",
                 "~/domain/**",
               ],
-              message: "API HTTP must depend on application use cases, not domain implementation.",
+              message:
+                "API HTTP must depend on application use cases, not domain implementation.",
             },
           ],
         },
