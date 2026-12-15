@@ -37,6 +37,8 @@
   persistence, and implementation types with their owning modules.
 - Use the HTTP response/error handlers and the application Logger port; do not
   construct response envelopes or write console output in individual routes.
+- Keep unit tests independent of HTTP transport; test routes, request logging, and
+  response serialization under `apps/api/test/integration`.
 - Do not compare values directly to string literals; define named constants for
   finite vocabularies. A `typeof` type guard is allowed.
 - Follow dependency direction documented in `docs/architecture.md`.
