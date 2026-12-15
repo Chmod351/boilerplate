@@ -2,7 +2,6 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import ts from "typescript";
-import { env } from "../apps/api/env";
 
 const PROTECTED_PATHS = ["tsconfig.json", ".husky/", ".github/"] as const;
 
@@ -37,7 +36,7 @@ function isProtectedPath(filePath: string): boolean {
 }
 
 function checkProtectedFiles(): readonly string[] {
-  if (env.ALLOW_CONFIG_GUARD === "1") {
+  if (Bun.env["ALLOW_CONFIG_GUARD"] === "1") {
     return [];
   }
   const changed = new Set<string>([
@@ -275,7 +274,9 @@ function inspectBoundaryUnknown(
   sourceFile: ts.SourceFile,
   relPath: string,
 ): readonly string[] {
-  const isBoundary = relPath.includes("/http/") || relPath.includes("/infra/");
+  const isBoundary =
+    relPath.startsWith("apps/api/http/") ||
+    relPath.startsWith("apps/api/infra/");
   if (
     !isBoundary ||
     node.kind !== ts.SyntaxKind.UnknownKeyword ||
