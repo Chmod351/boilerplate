@@ -1,41 +1,32 @@
-# TypeScript monorepo starter
+# Incidente #01 — La IA se desbocó en `infra/` (y aun así dejó algo legible)
 
-A minimal Bun API + Next.js App Router workspace. TypeScript is used throughout; Zod is the runtime schema/validation layer.
+## Resumen del incidente
 
-## Requirements
+Un MVP entero generado por IA dejó el código legible y con buena separación de archivos en líneas generales, pero sin una frontera de arquitectura explícita y sin un ejemplo canónico en el boilerplate, el modelo empezó a meter lógica de negocio/aplicación dentro de `infra/` y a acoplar responsabilidades donde no correspondían.
 
-- Bun (current stable)
-- A supported Node.js runtime for Next.js tooling
+No hubo colapso total ni código ilegible, pero sí el clásico desvío silencioso: cuando la IA no tiene una regla dura y un ejemplo de referencia claro, improvisa dónde poner cada cosa y mezcla capas.
 
-## Install and run
+## Qué pasó exactamente
 
-```bash
-bun install
-bun run --filter @boilerplate/api dev
-bun run --filter @boilerplate/frontend dev
+- El modelo separó archivos de forma razonable (lo cual rescata la estructura y permite reubicar piezas sin reescribir todo desde cero).
+- En `infra/` terminaron conviviendo detalles de persistencia/transacciones/eventos con orquestación de casos de uso y reglas de flujo.
+- Al faltar un ejemplo concreto de dónde vive cada capa y cómo se responden/parsean errores y salidas, el código quedó funcional y legible para un MVP, pero con fronteras difusas que hay que ordenar.
+
+## Lecciones para el boilerplate
+
+- **Una sola fuente de verdad + ejemplo real:** no alcanza con nombrar carpetas (`domain`, `http`, `infra`, `use-cases`); hay que dejar un ejemplo mínimo real y reglas claras de qué puede importar qué.
+- **Helpers de respuesta y error desde el día uno:** estandarizar el parseo/armado de respuestas y errores evita que la IA reimplemente formatos, códigos y tipos de error a mano en cada endpoint.
+- **Legibilidad no es arquitectura:** que un MVP escrito por IA sea legible y corra bien no significa que las fronteras estén limpias; hay que auditar y ajustar antes de escalar o copiar el patrón al siguiente proyecto.
+- **Iterar sin drama:** mover archivos entre capas para ordenar el boilerplate es parte normal del proceso cuando se aprende cómo se comporta el modelo sin guardrails estrictos.
+
+tengo que incoporar de entrada en la planificacion de las validaciones, cantidad de caracteres minimos y maximos puede haber
+
+```
+export const boundedString = (min: number, max: number) =>
+  z.string().trim().min(min).max(max);
+
+export const optionalBoundedString = (min: number, max: number) =>
+  z.string().trim().min(min).max(max).optional();
 ```
 
-The API exposes `GET /health`. Default bind address is `0.0.0.0:8080`; override with validated `API_HOST` and `API_PORT`.
-
-## Project layout
-
-- `apps/api`: Bun HTTP API. Uses Bun.serve routing and its native `error` callback.
-- `apps/frontend/src/app`: Next.js route and layout composition.
-- `apps/frontend/src/features`: feature modules (create per feature).
-- `apps/frontend/src/entities`: domain-facing UI models (create when needed).
-- `apps/frontend/src/shared`: cross-feature UI and utilities.
-- `packages`: code intentionally shared across apps.
-
-Avoid creating abstractions before a real use case requires them. Keep dependencies explicit and validate external input with Zod.
-
-## Quality gates
-
-```bash
-bun run build
-bun run format:check
-bun run lint
-bun run typecheck
-bun run test
-```
-
-CI uses a frozen Bun lockfile. Commit `bun.lock` whenever dependencies change.
+tengo que armarle ya un errror handlers

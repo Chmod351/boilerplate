@@ -22,6 +22,7 @@
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "noPropertyAccessFromIndexSignature": true,
+    "noErrorTruncation": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "verbatimModuleSyntax": true
@@ -30,7 +31,8 @@
     "packages/**/*.ts",
     "apps/**/*.ts",
     "apps/**/*.tsx",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "drizzle.config.ts"
   ],
   "exclude": ["node_modules", "**/.next/**"]
 }

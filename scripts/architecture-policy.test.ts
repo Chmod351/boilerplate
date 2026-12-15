@@ -23,7 +23,7 @@ void describe("repository architecture boundaries", () => {
       `import Feature from "../features/fixture/architecture-policy.fixture";
 export { Feature };`,
       "apps/frontend/src/shared/architecture-policy.fixture.ts",
-      "no-restricted-imports",
+      "boundaries/dependencies",
     );
   });
 
