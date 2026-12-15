@@ -31,6 +31,16 @@
 ## Architecture
 
 - Keep frontend, API, and shared package boundaries enforced by ESLint.
+- Follow `HTTP -> application -> domain`; infrastructure implements application
+  ports, and the composition root wires concrete adapters.
+- Shared packages contain only cross-application contracts. Keep internal domain,
+  persistence, and implementation types with their owning modules.
+- Use the HTTP response/error handlers and the application Logger port; do not
+  construct response envelopes or write console output in individual routes.
+- Keep unit tests independent of HTTP transport; test routes, request logging, and
+  response serialization under `apps/api/test/integration`.
+- Do not compare values directly to string literals; define named constants for
+  finite vocabularies. A `typeof` type guard is allowed.
 - Follow dependency direction documented in `docs/architecture.md`.
 - Validate external input at boundaries; do not read process environment outside the
   validated environment module.
@@ -60,3 +70,8 @@ repository-wide instructions. Do not record trivial typos.
 - The diff contains only intended changes.
 - Documentation and error-prevention rules are updated when the change requires them.
 - Final report states exact verification results and remaining limitations.
+
+## Completion gate
+
+Run `bun run verify` before reporting an implementation complete. Do not bypass
+formatting, lint, type checks, tests, or repository architecture policies.
