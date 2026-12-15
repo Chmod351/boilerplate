@@ -61,7 +61,7 @@ export { env };`,
 
   void test("application modules cannot import HTTP transport", async () => {
     await assertBoundaryViolation(
-      `import { routes } from "../http/router";
+      `import { routes } from "../../http/router";
 export { routes };`,
       "apps/api/application/health/get-health.ts",
       "boundaries/dependencies",
@@ -90,7 +90,7 @@ export { database };`,
     await assertBoundaryViolation(
       `import { routes } from "../../http/router";
 export { routes };`,
-      "apps/api/domain/users/architecture-policy.fixture.ts",
+      "apps/api/domain/shared/domain-error.ts",
       "no-restricted-imports",
     );
   });
@@ -109,7 +109,7 @@ void describe("API source policies", () => {
   void test("API modules cannot write directly to the console", async () => {
     await assertRuleViolation(
       `console.log("debug");`,
-      "apps/api/application/console.fixture.ts",
+      "apps/api/application/health/get-health.ts",
       "no-console",
     );
   });
@@ -120,7 +120,7 @@ void describe("API source policies", () => {
 if (status === "active") {
   process.stdout.write(status);
 }`,
-      "apps/api/application/magic-string.fixture.ts",
+      "apps/api/application/health/get-health.ts",
       "local/no-magic-string-comparisons",
     );
   });
@@ -131,7 +131,7 @@ if (status === "active") {
 if (state === \`active\`) {
   process.stdout.write(state);
 }`,
-      "apps/api/application/template-magic-string.fixture.ts",
+      "apps/api/application/health/get-health.ts",
       "local/no-magic-string-comparisons",
     );
   });
@@ -141,7 +141,7 @@ if (state === \`active\`) {
       `if (typeof value === "string") {
   process.stdout.write(value);
 }`,
-      "apps/api/application/type-guard.fixture.ts",
+      "apps/api/application/health/get-health.ts",
       "local/no-magic-string-comparisons",
     );
   });
