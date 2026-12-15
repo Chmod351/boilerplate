@@ -34,7 +34,6 @@ async function assertBoundaryViolation(
   ruleId: string,
 ): Promise<void> {
   const [result] = await eslint.lintText(source, { filePath });
-
   assert.ok(
     result?.messages.some((message) => message.ruleId === ruleId),
     JSON.stringify(result?.messages),
@@ -104,7 +103,9 @@ export { userRules };`,
       "boundaries/dependencies",
     );
   });
+});
 
+void describe("API source policies", () => {
   void test("API modules cannot write directly to the console", async () => {
     await assertRuleViolation(
       `console.log("debug");`,
