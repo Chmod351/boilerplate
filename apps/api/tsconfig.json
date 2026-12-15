@@ -1,15 +1,25 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "types": ["bun"],
-    "lib": ["ESNext"],
+    "types": [
+      "bun"
+    ],
+    "lib": [
+      "ESNext"
+    ],
     "target": "ESNext",
     "module": "Preserve",
     "moduleResolution": "bundler",
     "noEmit": true,
     "paths": {
-      "@boilerplate/shared": ["../../packages/shared/index.ts"]
-    }
+      "@boilerplate/shared": [
+        "../../packages/shared/index.ts"
+      ]
+    },
+    "baseUrl": "."
   },
-  "include": ["**/*.ts", "../../packages/**/*.ts"]
+  "include": [
+    "**/*.ts",
+    "../../packages/**/*.ts"
+  ]
 }
