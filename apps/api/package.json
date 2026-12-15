@@ -10,7 +10,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@boilerplate/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "latest",
