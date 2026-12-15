@@ -28,9 +28,7 @@ function inspectPackagePrivacy(
   if (manifest.private === true) {
     return [];
   }
-  return [
-    `[package-private] Workspace package must be private: ${relPath}`,
-  ];
+  return [`[package-private] Workspace package must be private: ${relPath}`];
 }
 
 function inspectPackageScripts(
