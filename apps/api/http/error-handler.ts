@@ -3,7 +3,7 @@ import {
   API_PROBLEM_MEDIA_TYPE,
   type ApiErrorCode,
   type ApiProblemDetails,
-} from "../../../packages/shared";
+} from "../../../packages/shared/index";
 import { ApplicationError } from "../application/errors/application-error";
 import type { Logger } from "../application/ports/logger";
 
