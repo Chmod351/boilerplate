@@ -6,7 +6,7 @@ void describe("repository ESLint policy", () => {
   void test("rejects throw literals in API code", async () => {
     const eslint = new ESLint();
     const [result] = await eslint.lintText('throw "literal";', {
-      filePath: "apps/api/domain/users/service.ts",
+      filePath: "apps/api/domain/shared/domain-error.ts",
     });
 
     assert.ok(
@@ -21,7 +21,7 @@ void describe("repository ESLint policy", () => {
     const [result] = await eslint.lintText(
       `import { repository } from "../../infra/user-repository";
 export { repository };`,
-      { filePath: "apps/api/domain/users/service.ts" },
+      { filePath: "apps/api/domain/shared/domain-error.ts" },
     );
 
     assert.ok(
