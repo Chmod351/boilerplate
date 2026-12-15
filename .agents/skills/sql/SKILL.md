@@ -234,8 +234,8 @@ Always inspect what your ORM generates. See ORM-PATTERNS.md for full details.
 4. **ORMs:** Never rely on lazy loading. Always specify the eager-loading strategy for your ORM. Enable SQL logging in dev. Never query in a loop — read many Parquet files in one DuckDB scan.
 5. **Transactions:** Keep them short. Use `SERIALIZABLE` for financial/inventory operations. Lock rows in consistent order. Set `statement_timeout` and `idle_in_transaction_session_timeout`.
 6. **Migrations:** Constant-default columns are instant (PG 11+); use three-step (nullable → backfill → constrain) for volatile/computed defaults or row-derived backfills. `CREATE INDEX CONCURRENTLY`. `ADD CONSTRAINT NOT VALID` then `VALIDATE` separately. Always `SET lock_timeout`.
-8. **Bounds:** Every persisted user-controlled string and number has domain-specific length/range constraints; request bodies, arrays, batches, and pagination are bounded too. Never rely on frontend validation alone.
-7. **Measure, don't guess:** Run `EXPLAIN ANALYZE` before and after index changes. Run `ANALYZE` after bulk loads.
+7. **Bounds:** Every persisted user-controlled string and number has domain-specific length/range constraints; request bodies, arrays, batches, and pagination are bounded too. Never rely on frontend validation alone.
+8. **Measure, don't guess:** Run `EXPLAIN ANALYZE` before and after index changes. Run `ANALYZE` after bulk loads.
 
 ## Reference Files
 
