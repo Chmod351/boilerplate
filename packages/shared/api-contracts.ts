@@ -14,7 +14,7 @@ export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 export const API_PROBLEM_MEDIA_TYPE = "application/problem+json";
 
 export const apiProblemDetailsSchema = z.object({
-  type: z.string().url(),
+  type: z.url(),
   title: z.string().min(1),
   status: z.number().int().min(400).max(599),
   detail: z.string().min(1),
