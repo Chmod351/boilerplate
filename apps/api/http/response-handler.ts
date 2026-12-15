@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse } from "../../../packages/shared";
+import type { ApiSuccessResponse } from "../../../packages/shared/index";
 
 export function successResponse(
   data: object,
