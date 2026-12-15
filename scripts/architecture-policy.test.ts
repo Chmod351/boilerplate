@@ -54,7 +54,7 @@ export { Feature };`,
     await assertBoundaryViolation(
       `import { env } from "../../apps/api/env";
 export { env };`,
-      "packages/shared/types.ts",
+      "packages/shared/index.ts",
       "no-restricted-imports",
     );
   });
@@ -63,7 +63,7 @@ export { env };`,
     await assertBoundaryViolation(
       `import { routes } from "../http/router";
 export { routes };`,
-      "apps/api/application/architecture-policy.fixture.ts",
+      "apps/api/application/health/get-health.ts",
       "boundaries/dependencies",
     );
   });
@@ -81,7 +81,7 @@ export { database };`,
     await assertBoundaryViolation(
       `import { database } from "../../infra/db";
 export { database };`,
-      "apps/api/domain/users/architecture-policy.fixture.ts",
+      "apps/api/domain/shared/domain-error.ts",
       "no-restricted-imports",
     );
   });
@@ -97,9 +97,9 @@ export { routes };`,
 
   void test("HTTP modules cannot import domain implementation directly", async () => {
     await assertBoundaryViolation(
-      `import { userRules } from "../domain/users/rules";
-export { userRules };`,
-      "apps/api/http/users/architecture-policy.fixture.ts",
+      `import { DomainError } from "../domain/shared/domain-error";
+export { DomainError };`,
+      "apps/api/http/router.ts",
       "boundaries/dependencies",
     );
   });
