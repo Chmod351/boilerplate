@@ -1,12 +1,19 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "types": ["bun"],
-    "lib": ["ESNext"],
+    "types": [
+      "bun"
+    ],
+    "lib": [
+      "ESNext"
+    ],
     "target": "ESNext",
     "module": "Preserve",
     "moduleResolution": "bundler",
     "noEmit": true
   },
-  "include": ["**/*.ts"]
+  "include": [
+    "**/*.ts",
+    "../../packages/**/*.ts"
+  ]
 }
