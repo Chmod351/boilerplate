@@ -47,6 +47,12 @@
 - Follow dependency direction documented in `docs/architecture.md`.
 - Validate external input at boundaries; do not read process environment outside the
   validated environment module.
+- Bound all untrusted input explicitly: every string and number needs domain-appropriate
+  length/range limits; arrays, nested structures, files, batches, pagination, and HTTP
+  request bodies need size/count limits. Frontend validation is UX only; enforce limits
+  again in the backend and, for persisted data, with database constraints. Read
+  `.agents/skills/security-practices/SKILL.md` for every task handling external input,
+  forms, API endpoints, persistence, or security-sensitive behavior.
 - Keep changes scoped. Avoid speculative abstractions and unrelated refactors.
 
 ## Change Discipline
