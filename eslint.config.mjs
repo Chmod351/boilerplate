@@ -674,8 +674,7 @@ export default defineConfig([
                 "@/domain/**",
                 "~/domain/**",
               ],
-              message:
-                "API HTTP must depend on application use cases, not domain implementation.",
+              message: "API HTTP must depend on application use cases, not domain implementation.",
             },
           ],
         },
