@@ -2,6 +2,11 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import ts from "typescript";
+import { env } from "../apps/api/env";
+import {
+  inspectEmptySource,
+  inspectPackageManifest,
+} from "./repo-guard-policies";
 
 const PROTECTED_PATHS = ["tsconfig.json", ".husky/", ".github/"] as const;
 
@@ -36,7 +41,7 @@ function isProtectedPath(filePath: string): boolean {
 }
 
 function checkProtectedFiles(): readonly string[] {
-  if (Bun.env["ALLOW_CONFIG_GUARD"] === "1") {
+  if (env.ALLOW_CONFIG_GUARD === "1") {
     return [];
   }
   const changed = new Set<string>([
@@ -47,62 +52,6 @@ function checkProtectedFiles(): readonly string[] {
   return [...changed]
     .filter(isProtectedPath)
     .map((file) => `[protected-config] Modification blocked: ${file}`);
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-export function inspectEmptySource(
-  content: string,
-  relPath: string,
-): readonly string[] {
-  return content.trim().length === 0
-    ? [`[no-empty-source] Empty source file: ${relPath}`]
-    : [];
-}
-
-export function inspectPackageManifest(
-  content: string,
-  relPath: string,
-): readonly string[] {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(content);
-  } catch {
-    return [`[invalid-package-json] Invalid or empty manifest: ${relPath}`];
-  }
-  if (!isRecord(parsed)) {
-    return [`[invalid-package-json] Manifest must be an object: ${relPath}`];
-  }
-  const violations: string[] = [];
-  if (typeof parsed.name !== "string" || parsed.name.trim().length === 0) {
-    violations.push(`[package-name] Missing package name: ${relPath}`);
-  }
-  if (parsed.private !== true) {
-    violations.push(
-      `[package-private] Workspace package must be private: ${relPath}`,
-    );
-  }
-  if (parsed.scripts !== undefined) {
-    if (
-      !isRecord(parsed.scripts) ||
-      !Object.values(parsed.scripts).every(
-        (script) => typeof script === "string" && script.trim().length > 0,
-      )
-    ) {
-      violations.push(`[package-scripts] Invalid scripts map: ${relPath}`);
-    }
-  }
-  if (
-    relPath.startsWith("apps/") &&
-    (!isRecord(parsed.scripts) || Object.keys(parsed.scripts).length === 0)
-  ) {
-    violations.push(
-      `[package-scripts] Application manifest requires scripts: ${relPath}`,
-    );
-  }
-  return violations;
 }
 
 function collectPackageManifests(dir: string, acc: string[]): void {
