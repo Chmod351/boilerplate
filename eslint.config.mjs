@@ -13,6 +13,44 @@ const strictRules = Object.assign(
   ...tseslint.configs.stylisticTypeChecked.map((config) => config.rules ?? {}),
 );
 
+const noMagicStringComparisons = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "Require named constants for string comparisons.",
+    },
+    schema: [],
+    messages: {
+      useConstant:
+        "Do not compare against a string literal. Define a named constant or use a typed value.",
+    },
+  },
+  create(context) {
+    return {
+      BinaryExpression(node) {
+        if (!["===", "!==", "==", "!="].includes(node.operator)) {
+          return;
+        }
+        const operands = [node.left, node.right];
+        const literal = operands.find(
+          (operand) =>
+            (operand.type === "Literal" && typeof operand.value === "string") ||
+            (operand.type === "TemplateLiteral" &&
+              operand.expressions.length === 0),
+        );
+        if (!literal) {
+          return;
+        }
+        const other = operands.find((operand) => operand !== literal);
+        if (other?.type === "UnaryExpression" && other.operator === "typeof") {
+          return;
+        }
+        context.report({ node: literal, messageId: "useConstant" });
+      },
+    };
+  },
+};
+
 export default defineConfig([
   js.configs.recommended,
   ...nextVitals.map((config) => ({
@@ -31,6 +69,11 @@ export default defineConfig([
     plugins: {
       "@typescript-eslint": tseslint.plugin,
       boundaries,
+      local: {
+        rules: {
+          "no-magic-string-comparisons": noMagicStringComparisons,
+        },
+      },
     },
     settings: {
       "boundaries/include": [
@@ -52,6 +95,7 @@ export default defineConfig([
       "boundaries/elements": [
         { type: "api-test", pattern: "apps/api/test" },
         { type: "api-http", pattern: "apps/api/http" },
+        { type: "api-application", pattern: "apps/api/application" },
         {
           type: "api-domain",
           pattern: "apps/api/domain/*",
@@ -144,7 +188,13 @@ export default defineConfig([
                   { file: { categories: "api-config" } },
                   {
                     element: {
-                      type: ["api-http", "api-shared", "shared-package"],
+                      type: [
+                        "api-http",
+                        "api-application",
+                        "api-infra",
+                        "api-shared",
+                        "shared-package",
+                      ],
                     },
                   },
                 ],
@@ -163,6 +213,21 @@ export default defineConfig([
                   element: {
                     type: [
                       "api-http",
+                      "api-application",
+                      "api-shared",
+                      "shared-package",
+                    ],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: "api-application" } },
+              allow: {
+                to: {
+                  element: {
+                    type: [
+                      "api-application",
                       "api-domain",
                       "api-shared",
                       "shared-package",
@@ -192,6 +257,7 @@ export default defineConfig([
                   element: {
                     type: [
                       "api-infra",
+                      "api-application",
                       "api-domain",
                       "api-shared",
                       "shared-package",
@@ -215,6 +281,7 @@ export default defineConfig([
                     element: {
                       type: [
                         "api-http",
+                        "api-application",
                         "api-domain",
                         "api-infra",
                         "api-shared",
@@ -327,6 +394,7 @@ export default defineConfig([
                         "repo-script",
                         "shared-package",
                         "api-http",
+                        "api-application",
                         "api-domain",
                         "api-infra",
                         "api-shared",
@@ -448,8 +516,14 @@ export default defineConfig([
     },
   },
   {
+    files: ["apps/api/**/*.{ts,tsx,mts}", "packages/**/*.ts"],
+    ignores: ["**/*.test.ts", "**/*.spec.ts"],
+    rules: { "local/no-magic-string-comparisons": "error" },
+  },
+  {
     files: ["apps/api/**/*.ts"],
     rules: {
+      "no-console": "error",
       "@typescript-eslint/explicit-function-return-type": [
         "error",
         { allowExpressions: true, allowTypedFunctionExpressions: true },

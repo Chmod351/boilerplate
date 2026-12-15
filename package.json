@@ -18,7 +18,7 @@
     "deadcode": "knip --strict",
     "verify": "bun run build && bun run quality:checks",
     "cycles": "madge --circular --extensions ts,tsx apps packages",
-    "quality:checks": "bun run guard && bun run lint && bun run typecheck && bun run test"
+    "quality:checks": "bun run guard && bun run format:check && bun run typecheck && bun run lint && bun run test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -35,7 +35,7 @@
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "jscpd": "^5.4.3",
-    "knip": "^6.55.0",
+    "knip": "^6.56.0",
     "madge": "^8.0.0",
     "prettier": "^3.10.2",
     "typescript": "^6.0.0",
