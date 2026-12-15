@@ -64,7 +64,7 @@ export { env };`,
       `import { routes } from "../../http/router";
 export { routes };`,
       "apps/api/application/health/get-health.ts",
-      "boundaries/dependencies",
+      "no-restricted-imports",
     );
   });
 
@@ -100,7 +100,7 @@ export { routes };`,
       `import { DomainError } from "../domain/shared/domain-error";
 export { DomainError };`,
       "apps/api/http/router.ts",
-      "boundaries/dependencies",
+      "no-restricted-imports",
     );
   });
 });
