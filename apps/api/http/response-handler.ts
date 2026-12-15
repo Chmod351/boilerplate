@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse } from "@boilerplate/shared";
+import type { ApiSuccessResponse } from "../../../packages/shared";
 
 export function successResponse(
   data: object,
