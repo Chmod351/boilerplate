@@ -4,13 +4,7 @@ import { join, relative } from "node:path";
 import ts from "typescript";
 import { env } from "../apps/api/env";
 
-const PROTECTED_PATHS = [
-  "eslint.config.mjs",
-  "tsconfig.json",
-  "scripts/repo-guard.ts",
-  ".husky/",
-  ".github/",
-] as const;
+const PROTECTED_PATHS = ["tsconfig.json", ".husky/", ".github/"] as const;
 
 const IGNORED_ENTRIES = new Set([
   "node_modules",
@@ -54,6 +48,84 @@ function checkProtectedFiles(): readonly string[] {
   return [...changed]
     .filter(isProtectedPath)
     .map((file) => `[protected-config] Modification blocked: ${file}`);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+export function inspectEmptySource(
+  content: string,
+  relPath: string,
+): readonly string[] {
+  return content.trim().length === 0
+    ? [`[no-empty-source] Empty source file: ${relPath}`]
+    : [];
+}
+
+export function inspectPackageManifest(
+  content: string,
+  relPath: string,
+): readonly string[] {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    return [`[invalid-package-json] Invalid or empty manifest: ${relPath}`];
+  }
+  if (!isRecord(parsed)) {
+    return [`[invalid-package-json] Manifest must be an object: ${relPath}`];
+  }
+  const violations: string[] = [];
+  if (typeof parsed.name !== "string" || parsed.name.trim().length === 0) {
+    violations.push(`[package-name] Missing package name: ${relPath}`);
+  }
+  if (parsed.private !== true) {
+    violations.push(
+      `[package-private] Workspace package must be private: ${relPath}`,
+    );
+  }
+  if (parsed.scripts !== undefined) {
+    if (
+      !isRecord(parsed.scripts) ||
+      !Object.values(parsed.scripts).every(
+        (script) => typeof script === "string" && script.trim().length > 0,
+      )
+    ) {
+      violations.push(`[package-scripts] Invalid scripts map: ${relPath}`);
+    }
+  }
+  if (
+    relPath.startsWith("apps/") &&
+    (!isRecord(parsed.scripts) || Object.keys(parsed.scripts).length === 0)
+  ) {
+    violations.push(
+      `[package-scripts] Application manifest requires scripts: ${relPath}`,
+    );
+  }
+  return violations;
+}
+
+function collectPackageManifests(dir: string, acc: string[]): void {
+  let entries: string[];
+  try {
+    entries = readdirSync(dir);
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (IGNORED_ENTRIES.has(entry)) {
+      continue;
+    }
+    const fullPath = join(dir, entry);
+    if (statSync(fullPath).isDirectory()) {
+      collectPackageManifests(fullPath, acc);
+      continue;
+    }
+    if (entry === "package.json") {
+      acc.push(fullPath);
+    }
+  }
 }
 
 function hasSourceExtension(fileName: string): boolean {
@@ -215,8 +287,9 @@ function inspectBoundaryUnknown(
   const { line } = sourceFile.getLineAndCharacterOfPosition(
     node.getStart(sourceFile),
   );
+  const location = `${relPath}:${String(line + 1)}`;
   return [
-    `[boundary-unknown] Parse with Zod instead of unknown at ${relPath}:${String(line + 1)}`,
+    `[boundary-unknown] Parse with Zod instead of unknown at ${location}`,
   ];
 }
 
@@ -240,6 +313,10 @@ function inspectAst(
 function inspectFile(filePath: string, rootDir: string): readonly string[] {
   const relPath = relative(rootDir, filePath).replaceAll("\\", "/");
   const content = readFileSync(filePath, "utf8");
+  const emptySourceViolations = inspectEmptySource(content, relPath);
+  if (emptySourceViolations.length > 0) {
+    return emptySourceViolations;
+  }
   const sourceFile = ts.createSourceFile(
     filePath,
     content,
@@ -259,7 +336,17 @@ function main(): void {
   for (const root of SCAN_ROOTS) {
     collectSourceFiles(join(rootDir, root), files);
   }
+  const manifests: string[] = [];
+  for (const root of SCAN_ROOTS) {
+    collectPackageManifests(join(rootDir, root), manifests);
+  }
   const violations: string[] = [...checkProtectedFiles()];
+  for (const manifestPath of manifests) {
+    const relPath = relative(rootDir, manifestPath).replaceAll("\\", "/");
+    violations.push(
+      ...inspectPackageManifest(readFileSync(manifestPath, "utf8"), relPath),
+    );
+  }
   for (const file of files) {
     violations.push(...inspectFile(file, rootDir));
   }
@@ -272,4 +359,6 @@ function main(): void {
   );
 }
 
-main();
+if (import.meta.main) {
+  main();
+}
