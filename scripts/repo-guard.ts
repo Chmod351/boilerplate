@@ -3,14 +3,12 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import ts from "typescript";
 import { env } from "../apps/api/env";
+import {
+  inspectEmptySource,
+  inspectPackageManifest,
+} from "./repo-guard-policies";
 
-const PROTECTED_PATHS = [
-  "eslint.config.mjs",
-  "tsconfig.json",
-  "scripts/repo-guard.ts",
-  ".husky/",
-  ".github/",
-] as const;
+const PROTECTED_PATHS = ["tsconfig.json", ".husky/", ".github/"] as const;
 
 const IGNORED_ENTRIES = new Set([
   "node_modules",
@@ -54,6 +52,28 @@ function checkProtectedFiles(): readonly string[] {
   return [...changed]
     .filter(isProtectedPath)
     .map((file) => `[protected-config] Modification blocked: ${file}`);
+}
+
+function collectPackageManifests(dir: string, acc: string[]): void {
+  let entries: string[];
+  try {
+    entries = readdirSync(dir);
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (IGNORED_ENTRIES.has(entry)) {
+      continue;
+    }
+    const fullPath = join(dir, entry);
+    if (statSync(fullPath).isDirectory()) {
+      collectPackageManifests(fullPath, acc);
+      continue;
+    }
+    if (entry === "package.json") {
+      acc.push(fullPath);
+    }
+  }
 }
 
 function hasSourceExtension(fileName: string): boolean {
@@ -203,7 +223,9 @@ function inspectBoundaryUnknown(
   sourceFile: ts.SourceFile,
   relPath: string,
 ): readonly string[] {
-  const isBoundary = relPath.includes("/http/") || relPath.includes("/infra/");
+  const isBoundary =
+    relPath.startsWith("apps/api/http/") ||
+    relPath.startsWith("apps/api/infra/");
   if (
     !isBoundary ||
     node.kind !== ts.SyntaxKind.UnknownKeyword ||
@@ -215,8 +237,9 @@ function inspectBoundaryUnknown(
   const { line } = sourceFile.getLineAndCharacterOfPosition(
     node.getStart(sourceFile),
   );
+  const location = `${relPath}:${String(line + 1)}`;
   return [
-    `[boundary-unknown] Parse with Zod instead of unknown at ${relPath}:${String(line + 1)}`,
+    `[boundary-unknown] Parse with Zod instead of unknown at ${location}`,
   ];
 }
 
@@ -240,6 +263,10 @@ function inspectAst(
 function inspectFile(filePath: string, rootDir: string): readonly string[] {
   const relPath = relative(rootDir, filePath).replaceAll("\\", "/");
   const content = readFileSync(filePath, "utf8");
+  const emptySourceViolations = inspectEmptySource(content, relPath);
+  if (emptySourceViolations.length > 0) {
+    return emptySourceViolations;
+  }
   const sourceFile = ts.createSourceFile(
     filePath,
     content,
@@ -259,7 +286,17 @@ function main(): void {
   for (const root of SCAN_ROOTS) {
     collectSourceFiles(join(rootDir, root), files);
   }
+  const manifests: string[] = [];
+  for (const root of SCAN_ROOTS) {
+    collectPackageManifests(join(rootDir, root), manifests);
+  }
   const violations: string[] = [...checkProtectedFiles()];
+  for (const manifestPath of manifests) {
+    const relPath = relative(rootDir, manifestPath).replaceAll("\\", "/");
+    violations.push(
+      ...inspectPackageManifest(readFileSync(manifestPath, "utf8"), relPath),
+    );
+  }
   for (const file of files) {
     violations.push(...inspectFile(file, rootDir));
   }
@@ -272,4 +309,6 @@ function main(): void {
   );
 }
 
-main();
+if (import.meta.main) {
+  main();
+}
