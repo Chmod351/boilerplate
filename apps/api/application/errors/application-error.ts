@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "../../../../packages/shared";
+import type { ApiErrorCode } from "../../../../packages/shared/index";
 
 export class ApplicationError extends Error {
   readonly code: ApiErrorCode;
