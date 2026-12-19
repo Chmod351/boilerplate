@@ -26,9 +26,9 @@
         "globals": "^17.15.0",
         "husky": "^9.1.7",
         "jscpd": "^5.4.3",
-        "knip": "^6.55.0",
+        "knip": "^6.56.0",
         "madge": "^8.0.0",
-        "prettier": "^3.10.2",
+        "prettier": "^3.10.3",
         "typescript": "^6.0.0",
         "typescript-eslint": "^8.75.0",
       },
@@ -103,6 +103,7 @@
     "@boilerplate/api": ["@boilerplate/api@workspace:apps/api"],
 
     "@boilerplate/frontend": ["@boilerplate/frontend@workspace:apps/frontend"],
+
     "@boilerplate/shared": ["@boilerplate/shared@workspace:packages/shared"],
 
     "@boundaries/config": ["@boundaries/config@1.0.3", "", { "dependencies": { "@boundaries/elements": "3.3.4", "ajv": "6.15.0" } }, "sha512-T514t40kNQljLFGu++iBT99H9f12UYi/GtHT2JGgL6+PWrAeX5OM9wDFQAuBhOInLQYWCPBLLBexhXLKpLA0pw=="],
@@ -1119,7 +1120,7 @@
 
     "prelude-ls": ["prelude-ls@1.2.1", "", {}, "sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g=="],
 
-    "prettier": ["prettier@3.10.2", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ=="],
+    "prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
 
     "pretty-ms": ["pretty-ms@7.0.1", "", { "dependencies": { "parse-ms": "^2.1.0" } }, "sha512-973driJZvxiGOQ5ONsFhOF/DtzPMOMtgC11kCpUrPGMTgqp2q/1gwzCquocrN33is0VZ5GFHXZYMM9l6h67v2Q=="],
 
